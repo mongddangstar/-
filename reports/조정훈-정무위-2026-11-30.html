@@ -1,0 +1,252 @@
+<meta charset="utf-8" />
+<title>조정훈 의원 정무위 활동</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1a1d21; --muted: #5b6470;
+    --line: #e5e8ec; --accent: #8b3a3a; --accent-soft: #f8e8e8;
+    --chip: #eef1f5; --chip-text: #47505c;
+    --c1: #d64545; --c2: #2f8f5b; --c3: #b9791f; --c4: #6b46c1;
+    --pri: #d64545;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171b; --card: #1c2026; --text: #e9edf2; --muted: #9aa4b1;
+      --line: #2b313a; --accent: #f0a8a8; --accent-soft: #2a1515;
+      --chip: #262c35; --chip-text: #aab4c1;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171b; --card: #1c2026; --text: #e9edf2; --muted: #9aa4b1;
+    --line: #2b313a; --accent: #f0a8a8; --accent-soft: #2a1515;
+    --chip: #262c35; --chip-text: #aab4c1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
+  header.hero { padding: 20px 2px 16px; background: linear-gradient(180deg, var(--accent-soft), transparent); }
+  .kicker { font-size: 12px; letter-spacing: .04em; color: var(--accent); font-weight: 700; }
+  h1.title { font-size: 22px; margin: 6px 0 4px; line-height: 1.3; }
+  .subtitle { font-size: 14px; color: var(--muted); margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .meta-chip { font-size: 12px; background: var(--chip); color: var(--chip-text); padding: 4px 10px; border-radius: 999px; }
+  .tabs {
+    position: sticky; top: 0; z-index: 20; display: flex; gap: 6px;
+    padding: 10px 0; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .tab-btn {
+    flex: 1; appearance: none; border: 1px solid var(--line); background: var(--card);
+    color: var(--muted); font-weight: 700; font-size: 15px; padding: 11px 8px;
+    border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .tab-btn[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  :root[data-theme="dark"] .tab-btn[aria-selected="true"] { color: #240d0d; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab-btn[aria-selected="true"] { color: #240d0d; } }
+  section.panel { display: none; padding: 16px 0 0; }
+  section.panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 14px; }
+  .card.hl { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card h2 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .dot { width: 9px; height: 9px; border-radius: 3px; background: var(--accent); flex: none; }
+  .card h3 { font-size: 13.5px; margin: 13px 0 5px; color: var(--accent); font-weight: 700; }
+  .card p { margin: 6px 0; font-size: 14.5px; }
+  ul.tight { margin: 6px 0; padding-left: 18px; }
+  ul.tight li { margin: 5px 0; font-size: 14.5px; }
+  .src { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  sup.ref a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 12px; display: inline-block; padding: 1px 5px; }
+  .flag { color: var(--c3); font-weight: 700; font-size: 12px; }
+  .own { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--chip); color: var(--chip-text); margin-left: 4px; }
+  .def { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
+  .warn { background: #fbe9e7; border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 13.5px; color: #7a2318; }
+  :root[data-theme="dark"] .warn { background: #2c1512; color: #f0b9ae; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { background: #2c1512; color: #f0b9ae; } }
+  .vd { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; color: #fff; white-space: nowrap; }
+  .vd.no { background: #c0392b; }
+  .vd.part { background: #b9791f; }
+  .vd.ok { background: #2f8f5b; }
+  .timeline { position: relative; margin: 4px 0 0; padding-left: 16px; }
+  .timeline::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; padding: 0 0 12px 4px; }
+  .tl-item::before { content: ""; position: absolute; left: -15px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .tl-date { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .tl-body { font-size: 14px; }
+  .qcat-head { display: flex; align-items: center; gap: 8px; margin: 20px 2px 8px; }
+  .qcat-head .bar { width: 4px; height: 18px; border-radius: 2px; flex: none; }
+  .qcat-head h2 { font-size: 15px; margin: 0; }
+  .q { background: var(--card); border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px; padding: 12px 13px; margin-bottom: 10px; }
+  .q.must { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .q .qtext { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+  .q .follow { font-size: 13px; color: var(--muted); margin: -2px 0 8px; }
+  .q .qmeta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .tag.req { background: var(--accent); color: #fff; }
+  .pri { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .pri.high { background: var(--pri); }
+  .pri.mid { background: #b9791f; }
+  .basis { font-size: 12px; color: var(--muted); }
+  .basis a { color: var(--accent); text-decoration: none; display: inline-block; padding: 2px 7px; margin: -2px 0; }
+  .cat1 { border-left-color: var(--c1); }
+  .cat2 { border-left-color: var(--c2); }
+  .cat3 { border-left-color: var(--c3); }
+  .cat4 { border-left-color: var(--c4); }
+  .note { font-size: 12.5px; color: var(--muted); background: var(--chip); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; }
+  .srclist { list-style: none; padding: 0; margin: 6px 0 0; }
+  .srclist li { font-size: 12.5px; margin: 8px 0; padding-left: 32px; position: relative; }
+  .srclist li .n { position: absolute; left: 0; top: 0; font-weight: 700; color: var(--accent); }
+  .srclist li a { color: var(--accent); text-decoration: none; word-break: break-all; display: inline-block; padding: 3px 0; }
+  .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+  table.rt { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0 2px; min-width: 520px; }
+  table.rt th, table.rt td { border: 1px solid var(--line); padding: 6px 7px; text-align: left; vertical-align: top; }
+  table.rt th { background: var(--chip); color: var(--chip-text); font-weight: 700; }
+  .tbl-wrap { overflow-x: auto; }
+</style>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">취재 브리핑 · 2026-11-30</div>
+    <h1 class="title" style="word-break:keep-all">조정훈 의원 — 정무위 4개월의 행적</h1>
+    <p class="subtitle">세계은행 출신 '금융통'이 후반기 정무위로 와서 꺼낸 카드는 대출 총량규제 비판, 조각투자 추가 인가, 국민성장펀드 심의 투명성이다. 법안보다 질의가 앞선다</p>
+    <div class="meta-row">
+      <span class="meta-chip">국민의힘·서울 마포갑·재선</span>
+      <span class="meta-chip">질문 10개</span>
+      <span class="meta-chip">출처 34개</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn" id="tab-report" role="tab" aria-selected="true" aria-controls="panel-report" onclick="showTab('report')">📋 보고서</button>
+    <button class="tab-btn" id="tab-questions" role="tab" aria-selected="false" aria-controls="panel-questions" onclick="showTab('questions')">❓ 질문지</button>
+  </nav>
+
+  <section class="panel active" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 한눈에</h2>
+      <ul class="tight">
+        <li><b>누구</b>: 국민의힘, 서울 마포갑, 재선. 공인회계사 출신으로 세계은행에서 15년 일했고, 당내 '금융·경제 전문가'로 꼽힙니다. 21대에는 시대전환 소속 비례대표(더불어시민당 명부)였고, 2023년 11월 시대전환이 국민의힘과 합당했습니다 <sup class="ref"><a href="#src-1">[1]</a></sup> <sup class="ref"><a href="#src-4">[4]</a></sup> <sup class="ref"><a href="#src-5">[5]</a></sup> <sup class="ref"><a href="#src-6">[6]</a></sup> <sup class="ref"><a href="#src-7">[7]</a></sup></li>
+        <li><b>정무위는 2026년 7월부터(추정)</b>: 21대엔 법사위 <sup class="ref"><a href="#src-2">[2]</a></sup>, 22대 전반기엔 교육위 간사였습니다 <sup class="ref"><a href="#src-8">[8]</a></sup> <sup class="ref"><a href="#src-9">[9]</a></sup>. 2026년 2월 기사도 '교육위 소속'으로 적었습니다 <sup class="ref"><a href="#src-10">[10]</a></sup>. 정무위 질의가 처음 확인되는 날은 후반기 원구성 뒤인 7월 29일 업무보고입니다 <sup class="ref"><a href="#src-12">[12]</a></sup> <sup class="ref"><a href="#src-11">[11]</a></sup>. <b>정무위 활동은 약 4개월</b>이라 2025년 국감 정무위 질의는 없습니다</li>
+        <li><b>법안보다 질의 중심</b>: 정무위 소관 대표발의 법안은 검색으로 찾지 못했습니다. 활동은 업무보고·국감 질의와 의원실 자료 단독 보도에 몰려 있습니다</li>
+        <li><b>시그니처 이슈</b>: ① 가계대출 총량규제 비판(법적 근거 없음) ② 조각투자 장외거래소 추가 인가(루센트블록) ③ 국민성장펀드·첨단전략산업기금 심의 투명성 ④ 캠코·신보 연대보증 채권, 권익위 공익신고 보호</li>
+      </ul>
+      <p class="warn"><b>동명이인·혼동 주의</b>: "조정훈 자본시장법"으로 검색하면 더불어민주당 <b>조인철</b> 의원 법안이 나옵니다. 다른 사람입니다.</p>
+    </div>
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 정무위 활동 연대기 (2026)</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">7.29 금융위 업무보고</div><div class="tl-body">이억원 금융위원장의 '부동산·금융 절연' 기조가 개인 소신인지 물었습니다. 위원장이 2013년 개포주공1단지를 살 때 전세를 끼고 주담대 3억5천만원을 받은 이력을 거론하며 "그때도 소신이었나"라고 따졌습니다. 대출규제가 청년 실수요자의 진입만 막는다는 비판이었고, 회의장에서 고성이 오갔습니다 <sup class="ref"><a href="#src-12">[12]</a></sup> <sup class="ref"><a href="#src-13">[13]</a></sup> <sup class="ref"><a href="#src-14">[14]</a></sup> <sup class="ref"><a href="#src-15">[15]</a></sup> <sup class="ref"><a href="#src-16">[16]</a></sup>. 2025년 7월 예결위에서도 '주담대 6억 제한'을 문제 삼은 바 있습니다 <sup class="ref"><a href="#src-30">[30]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">9.10 [데일리안 단독]</div><div class="tl-body">90조 첨단전략산업기금 심의 기록에 '공백'이 있다는 내용입니다. 영업비밀 안건은 비공개로 심의하고 위원별 판단은 기록하지 않습니다. 7,500억 규모 PF 지원 건도 의사록엔 '만장일치 가결'만 남았습니다. 조 의원은 정책금융의 공시·회의록 기준이 일반 금융회사보다 엄격해야 한다고 했습니다 <sup class="ref"><a href="#src-17">[17]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">9월 말 [데일리안 단독]</div><div class="tl-body">조정훈 의원실이 산업은행에서 받은 자료가 근거입니다. 국민성장펀드에 10월부터 리스크관리위원회를 새로 두지만, 그 의견을 투자 판단에 반영할 의무 규정이 없다는 내용입니다. 리스크위 판단이 지원조건 변경이나 보완조치로 이어지는 절차를 명확히 하라고 요구했습니다 <sup class="ref"><a href="#src-18">[18]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">10.8 금융위 국감</div><div class="tl-body">조각투자 장외거래소 인가에서 루센트블록(외부평가 3위)이 탈락하고 한국거래소·넥스트레이드가 인가받은 점을 따졌습니다. 혁신금융서비스 지정서에 '유통 플랫폼'이 적혀 있다며 금융위의 "샌드박스는 발행, 이번 인가는 유통" 논리를 반박했습니다. 이억원 위원장은 금융혁신법 21조 심사위 절차를 거치지 않았다고 인정했습니다 <sup class="ref"><a href="#src-19">[19]</a></sup> <sup class="ref"><a href="#src-20">[20]</a></sup> <sup class="ref"><a href="#src-21">[21]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">10.12 공정위 국감</div><div class="tl-body">출석 위원 명단에 이름이 있습니다. 질의 내용은 확인하지 못했습니다 <sup class="ref"><a href="#src-22">[22]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">10.19 금감원 국감</div><div class="tl-body">가계대출 총량관리의 법적 근거를 따졌습니다. "법적 근거 없이 금융기관 영업을 방해", "건전성 관리는 맞지만 총량규제는 월권"이라는 취지입니다. 이찬진 금감원장은 "직접적인 규제 조항은 없는 것 같다"고 답했습니다 <sup class="ref"><a href="#src-23">[23]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">10.22 종합감사</div><div class="tl-body">조각투자 거래소를 두 곳으로 제한할 법적 근거가 없다며 "두 개가 세 개 된다고 업계가 망하지 않는다"는 취지로 루센트블록 추가 인가를 요구했습니다. 이억원 위원장은 "2개 제한은 정책 판단, 필요성이 있으면 검토"라고 답했습니다. 증인으로 나온 넥스트레이드에 대해서는 인가 취소가 아니라 추가 인가를 요구한다고 밝혔습니다 <sup class="ref"><a href="#src-24">[24]</a></sup> <sup class="ref"><a href="#src-25">[25]</a></sup> <sup class="ref"><a href="#src-26">[26]</a></sup>. 헌법 37조 규제 법정주의를 근거로 총량규제의 법적 근거도 다시 따졌습니다 <sup class="ref"><a href="#src-27">[27]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">10월 말</div><div class="tl-body">캠코가 사들인 과거 제3자 연대보증 채권의 소멸시효를 반복해 연장하는 관행을 지적하고, 신보의 기존 연대보증 개선을 촉구했습니다. 조각투자 2곳 제한이 '금융위 의결'에서 '위원장 최종 결정'으로 정정된 경위도 따졌습니다 <sup class="ref"><a href="#src-28">[28]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">국감 시즌 [노컷뉴스 단독]</div><div class="tl-body">의원실 권익위 자료가 근거입니다. 공익신고 보호신청은 2023년 186건에서 2025년 639건으로 3.4배 늘었지만, 인용률은 8.78%에 그쳤습니다. 권익위는 종결 사유별 통계를 관리하지 않습니다 <sup class="ref"><a href="#src-29">[29]</a></sup></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>VC·PE·IB 기자에게 의미</h2>
+      <ul class="tight">
+        <li><b>STO·조각투자</b>: 혁신기업(샌드박스 실증기업)의 진입장벽 문제를 가장 일관되게 제기한 위원입니다. 토큰증권 법제화, 장외거래소 추가 인가와 바로 이어집니다 <sup class="ref"><a href="#src-19">[19]</a></sup> <sup class="ref"><a href="#src-24">[24]</a></sup></li>
+        <li><b>국민성장펀드·산은</b>: 심의 투명성(의사록, 리스크위 반영 의무)을 파고드는 쪽입니다 <sup class="ref"><a href="#src-17">[17]</a></sup> <sup class="ref"><a href="#src-18">[18]</a></sup>. 국감에서 나온 GP 선정 공정성, 쏠림 비판과 같은 흐름입니다</li>
+        <li><b>규제 철학</b>: 법적 근거 없는 행정지도식 규제에 반대합니다(총량규제 '월권', 헌법 37조) <sup class="ref"><a href="#src-23">[23]</a></sup> <sup class="ref"><a href="#src-27">[27]</a></sup>. 시장친화적 규제완화 쪽으로 보입니다(추정)</li>
+        <li><b>공백 영역</b>: 상법(이사 충실의무), 자사주, 의무공개매수, PEF 규제(MBK·홈플러스), 코스닥 개편, BDC, 가상자산·스테이블코인에 대한 본인 발언은 찾지 못했습니다. 직접 물어 새 코멘트를 받을 수 있는 영역입니다</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>그 밖 — 당직·논란</h2>
+      <ul class="tight">
+        <li>2026년 2월 국민의힘 인재영입위원장(6·3 지방선거용) <sup class="ref"><a href="#src-3">[3]</a></sup> <sup class="ref"><a href="#src-4">[4]</a></sup></li>
+        <li><b>당협운영비 갹출(공천헌금) 의혹, 2026년 3월</b>: 마포갑 시·구의원들이 시의원은 월 30만원, 구의원은 월 20만원을 18개월 동안 냈다고 폭로했습니다 <sup class="ref"><a href="#src-31">[31]</a></sup> <sup class="ref"><a href="#src-32">[32]</a></sup> <sup class="ref"><a href="#src-33">[33]</a></sup>. 조 의원은 "회비 존재를 몰랐다, 허위사실"이라며 증빙을 내겠다고 반박했습니다 <sup class="ref"><a href="#src-34">[34]</a></sup>. 서울시당 조사와 경찰 내사가 보도됐지만 결과는 확인되지 않았습니다. <b>확정되지 않은 의혹이니 무죄추정 원칙에 유의하세요</b></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>출처</h2>
+      <p class="src" style="margin-top:0;">조사는 검색 결과 요약을 바탕으로 했습니다. 정확한 발의 목록과 발언은 의안정보시스템과 국회 회의록으로 교차 확인하세요. 정무위 합류 시점(2026년 7월)은 추정입니다.</p>
+      <ol class="srclist">
+        <li id="src-1"><span class="n">[1]</span> 머니투데이, 조정훈 22대 총선 마포갑 출마, 2024-02. <a href="https://www.mt.co.kr/politics/2024/02/26/2024022516550061498" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-2"><span class="n">[2]</span> 메트로서울, 조정훈 의원(21대 법사위), 2024-02-06. <a href="https://www.metroseoul.co.kr/article/20240206500031" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-3"><span class="n">[3]</span> 경북매일, 국민의힘 인재영입위원장 임명, 2026-02-02. <a href="https://kbmaeil.com/article/20260202500656" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-4"><span class="n">[4]</span> 뉴시스, 조정훈 인재영입위원장 "당내 금융·경제 전문가", 2026-02-02. <a href="https://mobile.newsis.com/view/NISX20260202_0003498751" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-5"><span class="n">[5]</span> 주간경향, 조정훈 경력(공인회계사·세계은행), 2024-05. <a href="https://weekly.khan.co.kr/article/202405060600071" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-6"><span class="n">[6]</span> 뉴시스, "세계은행 출신 경제 전문가…시대전환→더시민", 2020-05-04. <a href="https://mobile.newsis.com/view/NISX20200504_0001013809" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-7"><span class="n">[7]</span> 뉴시스, 시대전환·국민의힘 합당, 2023-11-13. <a href="https://www.newsis.com/view/NISX20231113_0002518795" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-8"><span class="n">[8]</span> 전북일보, 전북교사노조 "교육위 간사직 부적절", 2025-06. <a href="https://www.jjan.kr/articleAmp/20250610580271" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-9"><span class="n">[9]</span> 더팩트, 교육부 국감 고교학점제 질의, 2025-10-14. <a href="https://news.tf.co.kr/read/life/2252034.htm" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-10"><span class="n">[10]</span> 헤럴드경제, 교육위 소속 조정훈 학교안전 3법 대표발의, 2026-02-11. <a href="https://www.heraldk.com/article/2026021115430919605" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-11"><span class="n">[11]</span> 머니투데이, 22대 후반기 정무위 첫 전체회의, 2026-07-06. <a href="https://www.mt.co.kr/article/2026070611264135616" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-12"><span class="n">[12]</span> 뉴스1, 정무위 업무보고 조정훈-이억원 공방, 2026-07-29. <a href="https://www.news1.kr/amp/finance/general-finance/6242641" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-13"><span class="n">[13]</span> 아이뉴스24, 업무보고 공방, 2026-07-29. <a href="https://www.inews24.com/view/1989846" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-14"><span class="n">[14]</span> SBS Biz, 대출규제 공방, 2026-07-29. <a href="https://biz.sbs.co.kr/amp/article/20000325422" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-15"><span class="n">[15]</span> 비즈워치, 정무위 업무보고, 2026-07-29. <a href="https://news.bizwatch.co.kr/article/finance/2026/07/29/0040" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-16"><span class="n">[16]</span> 딜사이트, 정무위 업무보고 공방. <a href="https://dealsite.co.kr/articles/166198" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-17"><span class="n">[17]</span> 데일리안, [단독] 90조 첨단전략산업기금 심의 기록 공백, 2026-09-10. <a href="https://www.dailian.co.kr/news/view/1688485" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-18"><span class="n">[18]</span> 데일리안, [단독] 국민성장펀드 리스크관리위 반영 의무 없어(조정훈 의원실 산은 자료), 2026-09. <a href="https://www.dailian.co.kr/news/view/1695160/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-19"><span class="n">[19]</span> CEO스코어데일리, 금융위 국감 루센트블록 인가 탈락 질의, 2026-10-08. <a href="https://ceoscoredaily.com/page/view/2026100817335676648" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-20"><span class="n">[20]</span> 뉴스토마토, 조각투자 인가 국감 질의, 2026-10-08. <a href="https://newstomato.com/ReadNews.aspx?no=1316112" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-21"><span class="n">[21]</span> 뉴스토마토, 조각투자 인가 후속. <a href="https://newstomato.com/ReadNews.aspx?no=1317696" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-22"><span class="n">[22]</span> 코리아데일리, 공정위 국감 출석 위원 명단, 2026-10-12. <a href="https://www.koreadaily.com/article/20261012012022434" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-23"><span class="n">[23]</span> 데일리안, 금감원 국감 "총량규제는 월권", 2026-10-19. <a href="https://m.dailian.co.kr/news/view/1704232/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-24"><span class="n">[24]</span> 데일리안, 종합감사 루센트블록 추가 인가 요구, 2026-10-22. <a href="https://www.dailian.co.kr/news/view/1699549/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-25"><span class="n">[25]</span> 비즈워치, 종합감사 조각투자 추가 인가, 2026-10-22. <a href="https://news.bizwatch.co.kr/article/market/2026/10/22/0027" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-26"><span class="n">[26]</span> 데일리안, 종합감사 넥스트레이드 증인. <a href="https://www.dailian.co.kr/news/view/1702473/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-27"><span class="n">[27]</span> MTN, 헌법 37조 규제 법정주의와 총량규제, 2026-10-22. <a href="https://news.mtn.co.kr/article/2026102217284317410" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-28"><span class="n">[28]</span> 뉴스토마토, 캠코·신보 연대보증 채권·조각투자 인가 경위, 2026-10-28. <a href="https://newstomato.com/ReadNews.aspx?no=1318286" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-29"><span class="n">[29]</span> 노컷뉴스, [단독] 공익신고 보호신청 3.4배·인용 8.78%(조정훈 의원실 권익위 자료). <a href="https://nocutnews.co.kr/news/6584132" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-30"><span class="n">[30]</span> 다음(뉴스), 예결위 주담대 6억 제한 지적, 2025-07-01. <a href="https://v.daum.net/v/20250701130239381" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-31"><span class="n">[31]</span> 다음(뉴스), 마포갑 시·구의원 당협운영비 갹출 폭로, 2026-03-30. <a href="https://v.daum.net/v/20260330172943921" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-32"><span class="n">[32]</span> 헤럴드경제, 공천헌금 의혹 폭로, 2026-03-30. <a href="https://www.heraldk.com/article/2026033022164541589" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-33"><span class="n">[33]</span> 뉴시스, 공천헌금 의혹, 2026-03-30. <a href="https://www.newsis.com/view/NISX20260330_0003569849" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-34"><span class="n">[34]</span> 데일리안, 조정훈 "허위사실" 반박, 2026-03-31. <a href="https://www.dailian.co.kr/news/view/1626810/" target="_blank" rel="noopener">링크</a></li>
+      </ol>
+    </div>
+
+  </section>
+
+  <section class="panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions">
+    <p class="note"><span class="tag req">핵심</span>은 꼭 물을 것, [번호]는 근거 기사(보고서 탭 하단과 같은 번호)입니다. ↳ 줄은 답변에 이어 던질 질문입니다. 의원이나 의원실을 취재할 때 쓸 수 있는 질문입니다. 본인이 공을 들인 조각투자·국민성장펀드 투명성으로 시작해, 아직 입장이 없는 자본시장 이슈로 넓히는 순서를 권합니다.</p>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c1)"></span><h2>① 조각투자·STO</h2></div>
+    <div class="q cat1 must"><p class="qtext">국감 두 번에 걸쳐 루센트블록 추가 인가를 요구했고, 금융위원장은 "필요하면 검토"라고 답했습니다. <b>후속으로 금융위와 협의가 진행되고 있습니까?</b> 샌드박스 실증기업에 정식 인가 우선권을 주는 <b>금융혁신법 개정</b>을 발의할 계획이 있습니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">확인형</span><span class="pri high">상</span><span class="basis">근거: <a href="https://www.dailian.co.kr/news/view/1699549/" target="_blank" rel="noopener">[24]</a> <a href="https://news.bizwatch.co.kr/article/market/2026/10/22/0027" target="_blank" rel="noopener">[25]</a> <a href="https://ceoscoredaily.com/page/view/2026100817335676648" target="_blank" rel="noopener">[19]</a> <a href="https://newstomato.com/ReadNews.aspx?no=1318286" target="_blank" rel="noopener">[28]</a></span></div></div>
+    <div class="q cat1"><p class="qtext">토큰증권(STO) 법제화와 장외거래소 인가 구조를 <b>어떻게 설계해야 한다고 보십니까?</b> 한국거래소·넥스트레이드 같은 기존 기관과 스타트업의 경쟁 구도를 어떻게 봐야 합니까?</p><div class="qmeta"><span class="tag">개방·심층</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://newstomato.com/ReadNews.aspx?no=1316112" target="_blank" rel="noopener">[20]</a> <a href="https://www.dailian.co.kr/news/view/1702473/" target="_blank" rel="noopener">[26]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c2)"></span><h2>② 국민성장펀드·정책금융 투명성</h2></div>
+    <div class="q cat2 must"><p class="qtext">의원실 산은 자료로 국민성장펀드 리스크관리위 의견을 반영할 의무가 없다고 지적하셨습니다. <b>산은의 규정 개정 결과를 확인하셨습니까?</b> 의무화가 부족하면 법 개정(산업은행법 등)까지 가실 겁니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">확인형</span><span class="pri high">상</span><span class="basis">근거: <a href="https://www.dailian.co.kr/news/view/1695160/" target="_blank" rel="noopener">[18]</a> <a href="https://www.dailian.co.kr/news/view/1688485" target="_blank" rel="noopener">[17]</a></span></div></div>
+    <div class="q cat2"><p class="qtext">첨단전략산업기금 의사록에 위원별 판단이 남지 않는 문제를 지적하셨습니다. 국감에서는 국민성장펀드 <b>GP(운용사) 선정 공정성</b>도 문제가 됐습니다. 출자사업 심사 투명성에 대해서는 어떻게 보십니까?</p><div class="qmeta"><span class="tag">개방·심층</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.dailian.co.kr/news/view/1688485" target="_blank" rel="noopener">[17]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c3)"></span><h2>③ 대출규제·규제 철학</h2></div>
+    <div class="q cat3"><p class="qtext">총량규제를 헌법 37조의 규제 법정주의 위반으로 보셨습니다. <b>법적 근거를 만드는 입법을 하자는 겁니까, 총량규제 자체를 없애자는 겁니까?</b></p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://m.dailian.co.kr/news/view/1704232/" target="_blank" rel="noopener">[23]</a> <a href="https://news.mtn.co.kr/article/2026102217284317410" target="_blank" rel="noopener">[27]</a></span></div></div>
+    <div class="q cat3"><p class="qtext">행정지도식 규제에 반대하는 같은 논리라면, 국민성장펀드에 출자하는 은행에만 위험가중치 특례를 주는 것처럼 <b>정책자금 쪽으로 시장을 유도하는 규제</b>는 어떻게 보십니까?</p><div class="qmeta"><span class="tag">모순 병치</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://m.dailian.co.kr/news/view/1704232/" target="_blank" rel="noopener">[23]</a> <a href="https://www.dailian.co.kr/news/view/1695160/" target="_blank" rel="noopener">[18]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c4)"></span><h2>④ 아직 입장이 없는 자본시장 이슈 (새 코멘트)</h2></div>
+    <div class="q cat4 must"><p class="qtext">MBK·홈플러스 사태 이후 <b>PEF 규제 강화</b> 논의가 이어지고 있습니다. 정무위원으로서 입장은 무엇입니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">개방·심층</span><span class="pri high">상</span><span class="basis">근거: <a href="https://www.mt.co.kr/article/2026070611264135616" target="_blank" rel="noopener">[11]</a></span></div></div>
+    <div class="q cat4"><p class="qtext">의무공개매수 입법이 보류됐고, 코스닥 1·2부 개편에는 벤처업계가 반대합니다. <b>두 사안에 대한 입장</b>은 무엇입니까?</p><div class="qmeta"><span class="tag">개방·심층</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.mt.co.kr/article/2026070611264135616" target="_blank" rel="noopener">[11]</a></span></div></div>
+    <div class="q cat4"><p class="qtext">벤처업계는 퇴직연금·법정기금의 벤처투자 허용, 증권사 BDC 허용을 요구합니다. <b>정무위에서 다룰 의향</b>이 있습니까?</p><div class="qmeta"><span class="tag">개방·심층</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://mobile.newsis.com/view/NISX20260202_0003498751" target="_blank" rel="noopener">[4]</a></span></div></div>
+    <div class="q cat4"><p class="qtext">정무위로 오신 뒤 <b>첫 대표발의 법안</b>은 무엇이 될까요?</p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.heraldk.com/article/2026021115430919605" target="_blank" rel="noopener">[10]</a> <a href="https://www.mt.co.kr/article/2026070611264135616" target="_blank" rel="noopener">[11]</a></span></div></div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2><span class="dot"></span>출처</h2>
+      <p class="src" style="margin-top:0;">질문 근거 링크는 각 질문 아래에 있습니다. 전체 출처 [1]~[34]은 보고서 탭 하단에 있습니다.</p>
+    </div>
+  </section>
+
+  <p class="foot">취재원 인터뷰 준비 도구 · 공개 자료 기반 · 2026-11-30</p>
+</div>
+
+<script>
+  function showTab(which) {
+    var isReport = which === 'report';
+    document.getElementById('panel-report').classList.toggle('active', isReport);
+    document.getElementById('panel-questions').classList.toggle('active', !isReport);
+    document.getElementById('tab-report').setAttribute('aria-selected', isReport);
+    document.getElementById('tab-questions').setAttribute('aria-selected', !isReport);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
