@@ -71,4 +71,4 @@
 | 2026-11-30 | 조정훈 의원 정무위 활동 |  | `조정훈-정무위-2026-11-30.html` | https://claude.ai/artifact/KgDE9o4BDBo3mV9bzdqTee | 질문 10(핵심 3)·출처 34 |  |
 | 2026-12-01 | 아주IB 박세근 상무 브리핑 |  | `아주IB투자-박세근-2026-12-01.html` | https://claude.ai/artifact/9MLcF6H1wNCzTL1LL9hKGf | 질문 14(핵심 5)·출처 52 |  |
 | 2026-12-07 | 슈로더 김성민 브리핑 |  | `슈로더자산운용-김성민-2026-12-07.html` | https://claude.ai/artifact/Q2x8f6sJEx2JLggqJpPHfj | 질문 21(핵심 5)·출처 40 |  |
-| 2026-12-17 | VC협회 권대희 브리핑 | 협회 | `VC협회-권대희-2026-12-17.html` | https://claude.ai/artifact/DZf31ARSCFe49fgCEKLcKP | 질문 22(핵심 5)·출처 57 | 16곳 연장·순환금융 미확인, 임종술→김종술(추정) |
+| 2026-12-17 | VC협회 권대희 브리핑 | 협회 | `VC협회-권대희-2026-12-17.html` | https://claude.ai/artifact/DZf31ARSCFe49fgCEKLcKP | 질문 27(핵심 6)·출처 71 | 12-17 오후 추가(미국 VC 모펀드·뉴스톱·톱데일리). 16곳 연장·순환금융 미확인, 임종술→김종술(추정) |
