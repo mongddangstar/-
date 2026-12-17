@@ -1,0 +1,331 @@
+<meta charset="utf-8" />
+<title>VC협회 권대희 브리핑</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1a1d21; --muted: #5b6470;
+    --line: #e5e8ec; --accent: #23705a; --accent-soft: #e2f2ec;
+    --chip: #eef1f5; --chip-text: #47505c;
+    --c1: #d64545; --c2: #2f8f5b; --c3: #b9791f; --c4: #6b46c1;
+    --pri: #d64545;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171b; --card: #1c2026; --text: #e9edf2; --muted: #9aa4b1;
+      --line: #2b313a; --accent: #8fd6bd; --accent-soft: #10231c;
+      --chip: #262c35; --chip-text: #aab4c1;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171b; --card: #1c2026; --text: #e9edf2; --muted: #9aa4b1;
+    --line: #2b313a; --accent: #8fd6bd; --accent-soft: #10231c;
+    --chip: #262c35; --chip-text: #aab4c1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
+  header.hero { padding: 20px 2px 16px; background: linear-gradient(180deg, var(--accent-soft), transparent); }
+  .kicker { font-size: 12px; letter-spacing: .04em; color: var(--accent); font-weight: 700; }
+  h1.title { font-size: 22px; margin: 6px 0 4px; line-height: 1.3; }
+  .subtitle { font-size: 14px; color: var(--muted); margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .meta-chip { font-size: 12px; background: var(--chip); color: var(--chip-text); padding: 4px 10px; border-radius: 999px; }
+  .tabs {
+    position: sticky; top: 0; z-index: 20; display: flex; gap: 6px;
+    padding: 10px 0; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .tab-btn {
+    flex: 1; appearance: none; border: 1px solid var(--line); background: var(--card);
+    color: var(--muted); font-weight: 700; font-size: 15px; padding: 11px 8px;
+    border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .tab-btn[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  :root[data-theme="dark"] .tab-btn[aria-selected="true"] { color: #0a1f17; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab-btn[aria-selected="true"] { color: #0a1f17; } }
+  section.panel { display: none; padding: 16px 0 0; }
+  section.panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 14px; }
+  .card.hl { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card h2 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .dot { width: 9px; height: 9px; border-radius: 3px; background: var(--accent); flex: none; }
+  .card h3 { font-size: 13.5px; margin: 13px 0 5px; color: var(--accent); font-weight: 700; }
+  .card p { margin: 6px 0; font-size: 14.5px; }
+  ul.tight { margin: 6px 0; padding-left: 18px; }
+  ul.tight li { margin: 5px 0; font-size: 14.5px; }
+  .src { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  sup.ref a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 12px; display: inline-block; padding: 1px 5px; }
+  .flag { color: var(--c3); font-weight: 700; font-size: 12px; }
+  .own { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--chip); color: var(--chip-text); margin-left: 4px; }
+  .def { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
+  .warn { background: #fbe9e7; border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 13.5px; color: #7a2318; }
+  :root[data-theme="dark"] .warn { background: #2c1512; color: #f0b9ae; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { background: #2c1512; color: #f0b9ae; } }
+  .vd { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; color: #fff; white-space: nowrap; }
+  .vd.no { background: #c0392b; }
+  .vd.part { background: #b9791f; }
+  .vd.ok { background: #2f8f5b; }
+  .timeline { position: relative; margin: 4px 0 0; padding-left: 16px; }
+  .timeline::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; padding: 0 0 12px 4px; }
+  .tl-item::before { content: ""; position: absolute; left: -15px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .tl-date { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .tl-body { font-size: 14px; }
+  .qcat-head { display: flex; align-items: center; gap: 8px; margin: 20px 2px 8px; }
+  .qcat-head .bar { width: 4px; height: 18px; border-radius: 2px; flex: none; }
+  .qcat-head h2 { font-size: 15px; margin: 0; }
+  .q { background: var(--card); border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px; padding: 12px 13px; margin-bottom: 10px; }
+  .q.must { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .q .qtext { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+  .q .follow { font-size: 13px; color: var(--muted); margin: -2px 0 8px; }
+  .q .qmeta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .tag.req { background: var(--accent); color: #fff; }
+  .pri { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .pri.high { background: var(--pri); }
+  .pri.mid { background: #b9791f; }
+  .basis { font-size: 12px; color: var(--muted); }
+  .basis a { color: var(--accent); text-decoration: none; display: inline-block; padding: 2px 7px; margin: -2px 0; }
+  .cat1 { border-left-color: var(--c1); }
+  .cat2 { border-left-color: var(--c2); }
+  .cat3 { border-left-color: var(--c3); }
+  .cat4 { border-left-color: var(--c4); }
+  .note { font-size: 12.5px; color: var(--muted); background: var(--chip); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; }
+  .srclist { list-style: none; padding: 0; margin: 6px 0 0; }
+  .srclist li { font-size: 12.5px; margin: 8px 0; padding-left: 32px; position: relative; }
+  .srclist li .n { position: absolute; left: 0; top: 0; font-weight: 700; color: var(--accent); }
+  .srclist li a { color: var(--accent); text-decoration: none; word-break: break-all; display: inline-block; padding: 3px 0; }
+  .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+  table.rt { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0 2px; min-width: 520px; }
+  table.rt th, table.rt td { border: 1px solid var(--line); padding: 6px 7px; text-align: left; vertical-align: top; }
+  table.rt th { background: var(--chip); color: var(--chip-text); font-weight: 700; }
+  .tbl-wrap { overflow-x: auto; }
+</style>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">취재 브리핑 · 2026-12-17</div>
+    <h1 class="title" style="word-break:keep-all">한국벤처캐피탈협회 권대희 전략기획본부장</h1>
+    <p class="subtitle">회장 선거를 두 달 앞둔 협회의 정책 총괄. 사무국은 20년 전무가 떠난 자리를 아직 정리하지 못했고, 업계는 모태 미결성과 정책자금이 만든 퓨리오사 밸류를 두고 술렁인다</p>
+    <div class="meta-row">
+      <span class="meta-chip">취재원: 권대희 본부장(전략기획본부)</span>
+      <span class="meta-chip">질문 22개</span>
+      <span class="meta-chip">출처 57개</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn" id="tab-report" role="tab" aria-selected="true" aria-controls="panel-report" onclick="showTab('report')">📋 보고서</button>
+    <button class="tab-btn" id="tab-questions" role="tab" aria-selected="false" aria-controls="panel-questions" onclick="showTab('questions')">❓ 질문지</button>
+  </nav>
+
+  <section class="panel active" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 한눈에</h2>
+      <ul class="tight">
+        <li><b>권대희 본부장</b>: VC협회 <b>전략기획본부장</b>입니다(조직도, 게시일 미표기) <sup class="ref"><a href="#src-1">[1]</a></sup>. 2019년엔 투자협력팀장(부장)이었습니다 <sup class="ref"><a href="#src-2">[2]</a></sup> <sup class="ref"><a href="#src-3">[3]</a></sup>. 2026년 2월 정기총회에서 <b>2026 사업계획을 직접 발표</b>했습니다. 코스닥 활성화 펀드, 락업 완화, 세컨더리 활성화, 선택형 투자계약서, BDC·STO가 그 내용입니다 <sup class="ref"><a href="#src-4">[4]</a></sup></li>
+        <li><b>협회 사무국 공백</b>: 20년 가까이 협회를 지킨 김종술 전 전무(이후 고문)가 떠나 12월 앤디스파트너스 고문으로 옮긴 것으로 보입니다 <sup class="ref"><a href="#src-5">[5]</a></sup> <sup class="ref"><a href="#src-7">[7]</a></sup>. 8월 정지영 상무·이기백 이사 승진이 그 공백을 메우는 인사로 해석됐고, <b>새 전무 선임 보도는 없습니다</b> <sup class="ref"><a href="#src-6">[6]</a></sup></li>
+        <li><b>회장 선거가 다가옵니다</b>: 김학균 회장 임기는 2027년 2월까지입니다. 연임 의사를 밝힌 것으로 알려졌고, 후보 공모는 이달 진행될 예정입니다. 2025년 21대 19 경선이었던 만큼 경쟁 가능성이 거론됩니다 <sup class="ref"><a href="#src-39">[39]</a></sup> <sup class="ref"><a href="#src-40">[40]</a></sup> <sup class="ref"><a href="#src-41">[41]</a></sup></li>
+        <li><b>모태 미결성</b>: 1차 정시 60곳 중 42곳이 3개월 안에 결성하지 못했고, 2개월 연장 뒤에도 23곳이 남았습니다(10월 2일 보도) <sup class="ref"><a href="#src-28">[28]</a></sup>. 규정상 연장은 최장 3개월입니다</li>
+        <li><b>퓨리오사AI</b>: 시리즈D 8,200억원, 기업가치 3.8조원에서 국민성장펀드가 최대 투자자(3,700억원)입니다. "정책자금이 밸류를 만들었다"는 비판이 나옵니다 <sup class="ref"><a href="#src-16">[16]</a></sup> <sup class="ref"><a href="#src-18">[18]</a></sup></li>
+      </ul>
+      <p class="warn"><b>전제 확인 세 가지</b><br>
+      ① <b>'임종술 전무'는 검색되지 않습니다.</b> 김종술 전 전무(이후 고문)를 말씀하신 것으로 보입니다(추정) <sup class="ref"><a href="#src-5">[5]</a></sup> <sup class="ref"><a href="#src-7">[7]</a></sup>.<br>
+      ② <b>'16곳에 12월까지 추가 결성 허용'은 공개 보도로 확인하지 못했습니다.</b> 확인된 마지막 수치는 10월 2일의 '23곳 미결성, 남은 연장 1개월'입니다 <sup class="ref"><a href="#src-28">[28]</a></sup>. 규정(최장 3개월)대로면 시한은 10월 말 전후라, 12월까지라면 규정 밖 예외입니다(추정). 직접 들으신 내용이면 "16곳이 맞느냐"부터 확인하세요.<br>
+      ③ <b>퓨리오사AI를 '순환금융'으로 규정한 보도는 찾지 못했습니다.</b> '순환금융'은 보통 칩 회사가 고객사에 투자하고 그 돈이 다시 칩 구매로 돌아오는 구조(엔비디아·오픈AI 등)를 말합니다 <sup class="ref"><a href="#src-10">[10]</a></sup> <sup class="ref"><a href="#src-11">[11]</a></sup>. 퓨리오사 건에서 가장 가까운 논란은 <b>정책자금 선집행 → 기업가치 상승 → 기존 VC 평가이익</b>으로 이어지는 고리입니다 <sup class="ref"><a href="#src-13">[13]</a></sup> <sup class="ref"><a href="#src-18">[18]</a></sup> <sup class="ref"><a href="#src-19">[19]</a></sup>. 권 본부장에게 "업계에서 말하는 순환금융이 무엇을 가리키느냐"부터 열어 두고 묻는 편이 안전합니다.</p>
+    </div>
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 후속 취재 거리</h2>
+      <div class="tbl-wrap"><table class="rt">
+        <tr><th style="width:20%">사안</th><th style="width:16%">시점</th><th>확인할 것</th><th style="width:24%">기사 각도(예시)</th></tr>
+        <tr><td><b>미결성 펀드 연말 처리</b></td><td>12월 31일~1월 초</td><td>연장받은 펀드 중 결성 완료·선정 취소 건수, 제재 수위(출자 제한 1년인지 3년인지) <sup class="ref"><a href="#src-28">[28]</a></sup> <sup class="ref"><a href="#src-31">[31]</a></sup></td><td>"모태 1차 정시, 끝내 ○곳 결성 무산"</td></tr><tr><td><b>17대 회장 선거</b></td><td>12월 말~2027년 2월</td><td>후보 공모 일정, 회추위 구성, 김학균 회장 외 출마자 <sup class="ref"><a href="#src-39">[39]</a></sup> <sup class="ref"><a href="#src-40">[40]</a></sup> <sup class="ref"><a href="#src-41">[41]</a></sup></td><td>"VC협회장 두 번째 경선 가나"</td></tr><tr><td><b>전무 자리·상근부회장</b></td><td>2027년 1~2월 이사회·총회</td><td>전무직 충원·폐지, 이준희 상근부회장 연장 의결 여부 <sup class="ref"><a href="#src-6">[6]</a></sup> <sup class="ref"><a href="#src-8">[8]</a></sup> <sup class="ref"><a href="#src-9">[9]</a></sup></td><td>"VC협회 사무국, 20년 산증인 떠난 뒤"</td></tr><tr><td><b>퓨리오사AI 상장</b></td><td>2027년 상반기</td><td>예비심사 청구 시점, 공모가가 3.8조 밸류를 지키는지, 기존 VC 회수 <sup class="ref"><a href="#src-16">[16]</a></sup> <sup class="ref"><a href="#src-20">[20]</a></sup> <sup class="ref"><a href="#src-23">[23]</a></sup></td><td>"정책자금이 만든 3.8조, 공모 시장은 인정할까"</td></tr><tr><td><b>2027 모태 예산·출자계획</b></td><td>1월~2월 초</td><td>확정 예산(1.3조 정부안 vs 1.1조 보도), 결성 시한·매칭 기준 완화 여부 <sup class="ref"><a href="#src-36">[36]</a></sup> <sup class="ref"><a href="#src-37">[37]</a></sup></td><td>"모태 예산 늘었지만 결성 시한은"</td></tr><tr><td><b>12월 말 시한 펀드 클로징</b></td><td>1월</td><td>국민성장 초장기기술 7곳, 문화계정 3곳, 뮤렉스 1,500억 <sup class="ref"><a href="#src-32">[32]</a></sup> <sup class="ref"><a href="#src-33">[33]</a></sup> <sup class="ref"><a href="#src-34">[34]</a></sup></td><td>"연말 결성 러시, 성적표는"</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>권대희 본부장</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">2019 무렵</div><div class="tl-body">투자협력팀장(부장). 지자체 기관과의 업무협약에 이름이 나옵니다 <sup class="ref"><a href="#src-2">[2]</a></sup> <sup class="ref"><a href="#src-3">[3]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">시점 미확인</div><div class="tl-body">전략기획본부장 승진. 조직도에 "전략기획본부 총괄"로 올라 있습니다 <sup class="ref"><a href="#src-1">[1]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">2026.2.27 정기총회</div><div class="tl-body">"국민성장펀드와 연계할 코스닥 활성화 펀드를 조성해 코스닥 유동성을 공급하고 기관 투자자 중심의 시장 체질 개선을 추진하겠다." 락업 완화, 세컨더리펀드 활성화, 상장 후 후속투자 허용, 선택형 투자계약서, 자율규제·사후관리, BDC·STO 활용도 발표했습니다 <sup class="ref"><a href="#src-4">[4]</a></sup></div></div>
+      </div>
+      <p class="src">언론 인용은 정기총회 1건뿐입니다. 담당 업무(통계·공시·정책 등)의 세부와 본부장 승진 시점은 확인하지 못했습니다. 지난 11월 브리핑의 양진우 과장 쪽 조직도 표기(전략기획본부 대외협력팀)를 보면 같은 본부 소속일 가능성이 있습니다(추정).</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>협회 인사: 전무 공백·상근부회장·회장 선거</h2>
+      <ul class="tight">
+        <li><b>김종술 전 전무</b>: 2005년부터 약 20년간 협회에서 정책 제언과 제도 개선을 이끌었고 2023년 산업포장을 받았습니다 <sup class="ref"><a href="#src-5">[5]</a></sup>. 이후 고문을 거쳐 앤디스파트너스 고문으로 옮겼다는 보도가 있습니다(12월 추정) <sup class="ref"><a href="#src-7">[7]</a></sup></li>
+        <li><b>8월 인사</b>: 정지영 연수원 부원장 → 상무, 이기백 정책사업본부장 → 이사. "김종술 전 고문의 공백을 메우는 인사"라는 해석입니다 <sup class="ref"><a href="#src-6">[6]</a></sup>. 전무 직함 신규 임명은 확인되지 않았습니다</li>
+        <li><b>이준희 상근부회장</b>: 임기를 1년 더 늘리는 방향으로 의견을 모은다는 보도, '4연임 시도' 반발, 2024년 신설된 "후임자가 없으면 자동 연장" 조항 지적이 있었습니다. 최종 의결 보도는 없습니다 <sup class="ref"><a href="#src-8">[8]</a></sup> <sup class="ref"><a href="#src-9">[9]</a></sup></li>
+        <li><b>17대 회장</b>: 김학균 회장이 연임 의사를 밝힌 것으로 알려졌고, 이달 후보 공모 예정입니다 <sup class="ref"><a href="#src-39">[39]</a></sup> <sup class="ref"><a href="#src-40">[40]</a></sup>. 후보군으로 김대영(케이넷투자파트너스)·박성호(SV인베스트먼트)·김봉수(K2인베스트먼트파트너스)가 거론됐지만 공식 출마 의사를 밝힌 사람은 없습니다 <sup class="ref"><a href="#src-41">[41]</a></sup></li>
+        <li><b>12월 3일 송년의 밤</b>: 160여 명 참석. 협회는 올해 펀드 결성이 역대 최대라고 자평하고, 회수가 따라오려면 코스닥 회복이 먼저라고 했습니다 <sup class="ref"><a href="#src-38">[38]</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 모태펀드 미결성 펀드</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">2026.4</div><div class="tl-body">1차 정시 60곳 선정, 최소결성 1조7,548억원. 결성 시한은 선정 후 3개월 <sup class="ref"><a href="#src-26">[26]</a></sup> <sup class="ref"><a href="#src-27">[27]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">7월</div><div class="tl-body">42곳(70%)이 시한 안에 결성 못 함. 2개월 1차 연장 <sup class="ref"><a href="#src-28">[28]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">10.2 보도</div><div class="tl-body">23곳(38.3%)이 1차 연장 뒤에도 미결성. 남은 연장은 1개월이고, 넘기면 원칙적으로 운용사 자격 반납. 중기부는 "국민성장펀드 탓으로 단정하기 어렵다"고 반박 <sup class="ref"><a href="#src-28">[28]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">10.6</div><div class="tl-body">반복 연장은 형평성 논란을 부른다는 기자수첩 <sup class="ref"><a href="#src-35">[35]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">11.18</div><div class="tl-body">신한캐피탈·에이온, GP 지위를 석 달 만에 반납(어느 출자사업인지는 미확인) <sup class="ref"><a href="#src-30">[30]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">11.24</div><div class="tl-body">NH벤처투자, 정책출자기관에 선정됐지만 결성을 못 마친 블라인드펀드를 대상으로 100억원 출자사업 공고 <sup class="ref"><a href="#src-31">[31]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">12.7</div><div class="tl-body">"국민성장펀드 7조 흥행의 그늘…앵커 없는 하우스는 돈줄 말랐다." 1차 정시 GP 대부분이 7월 시한을 9월로 늦춰 달라고 신청했다는 내용 <sup class="ref"><a href="#src-29">[29]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">12월 말</div><div class="tl-body">'16곳, 12월까지 추가 결성 허용'은 <b>공개 보도 미확인</b>. 결성 완료 사례로는 데브시스터즈 350억 등이 보도됐습니다 <sup class="ref"><a href="#src-57">[57]</a></sup></div></div>
+      </div>
+      <ul class="tight">
+        <li><b>제재 수위가 엇갈립니다</b>: 최근 기사는 최대 3년 출자 제한, 2024년 기사는 1년 제한으로 적었습니다(확인 필요) <sup class="ref"><a href="#src-31">[31]</a></sup></li>
+        <li><b>12월 말이 시한인 다른 펀드</b>: 모태 문화계정 GP 3곳(12월 31일, 부득이하면 3개월 연장) <sup class="ref"><a href="#src-32">[32]</a></sup>, 국민성장펀드 초장기기술투자 7곳(12월 말, 추가 모집은 2027년 3월까지) <sup class="ref"><a href="#src-33">[33]</a></sup>, 뮤렉스파트너스 1,500억 클로징 계획 <sup class="ref"><a href="#src-34">[34]</a></sup></li>
+        <li><b>2027 모태 예산</b>: 정부안 1조3,000억원(2026년 8,200억원 대비 +58.5%) <sup class="ref"><a href="#src-36">[36]</a></sup>. 12월 3일 기사 제목에는 '1.1조 출자'로 나와 확정치 확인이 필요합니다 <sup class="ref"><a href="#src-37">[37]</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 퓨리오사AI: 정책자금과 기업가치</h2>
+      <div class="tbl-wrap"><table class="rt"><thead><tr><th style="width:24%">시점·항목</th><th>내용</th></tr></thead><tbody><tr><td>2025년 실적</td><td>매출 57억4,000만원, 순손실 8,333억원(RCPS 평가손실). 자본총계 -1조3,643억원 완전자본잠식, 감사인이 계속기업 불확실성 지적 <sup class="ref"><a href="#src-20">[20]</a></sup> <sup class="ref"><a href="#src-21">[21]</a></sup> <sup class="ref"><a href="#src-22">[22]</a></sup></td></tr><tr><td>2026.5.28</td><td>국민성장펀드 기금운용심의회가 약 8,000억원 직접 지분투자 승인(첨단기금 3,700억원 포함) <sup class="ref"><a href="#src-12">[12]</a></sup></td></tr><tr><td>민간 매칭 논란</td><td>민간 투자확약이 목표의 4분의 1 수준인데 정책자금이 먼저 확정됐다는 보도. 리벨리온·업스테이지는 민간과 1대1 매칭이었다는 대비 <sup class="ref"><a href="#src-13">[13]</a></sup></td></tr><tr><td>금융위 해명</td><td>"민간 매칭 후 기금 투자라는 원칙은 없다." 회사가 제시한 모집 목표를 채운 뒤 납입하는 방식 <sup class="ref"><a href="#src-14">[14]</a></sup></td></tr><tr><td>국감</td><td>특혜 의혹 제기, 금융위 심의가 사실상 추인에 그쳤다는 비판(의원 실명 미확인) <sup class="ref"><a href="#src-15">[15]</a></sup></td></tr><tr><td>2026.10.29</td><td><b>시리즈D 8,200억원, 투자 후 기업가치 약 3조8,000억원.</b> 국민성장펀드 3,700억원이 최대 투자자(약 45%, 계산값). 수출입은행도 RCPS 200억원(첫 벤처 직접투자) <sup class="ref"><a href="#src-16">[16]</a></sup> <sup class="ref"><a href="#src-17">[17]</a></sup></td></tr><tr><td>밸류 효과</td><td>정책자금이 키운 기업가치라는 비판. 기존 투자자 비큐AI는 퓨리오사 평가이익으로 3분기 순이익이 크게 늘었음 <sup class="ref"><a href="#src-18">[18]</a></sup> <sup class="ref"><a href="#src-19">[19]</a></sup></td></tr><tr><td>회수</td><td>PSR 522.6배 지적, "IPO 단계에서 가격이 깎일 수 있다"는 VC 대표 발언. DSC의 KT-DSC 조합은 퓨리오사 회수 때문에 청산을 연장해 왔음. 예비심사 청구 보도는 아직 없음 <sup class="ref"><a href="#src-20">[20]</a></sup> <sup class="ref"><a href="#src-23">[23]</a></sup></td></tr></tbody></table></div>
+      <p class="note"><b>'순환'으로 볼 여지가 있는 고리(추정)</b>: 총판 엑스페릭스의 자회사·관계사가 투자에 참여했다는 검색 요약이 있습니다. 원문 확인이 필요합니다 <sup class="ref"><a href="#src-24">[24]</a></sup>. 수출 고객사(스웨덴 데이터센터 1,230억원 공급 건)와 투자자가 겹친다는 근거는 찾지 못했습니다 <sup class="ref"><a href="#src-25">[25]</a></sup>. 협회나 VC 업계가 이 건에 공식 입장을 낸 기록도 없습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>최근 1개월 VC 이슈 (딜사이트·더벨 중심)</h2>
+      <ul class="tight">
+        <li><b>펀드레이징 양극화</b>: 에이티넘인베가 1조원 펀드를 결성했습니다. 국내 VC 단일 펀드로 역대 최대이고, 산은·국민연금·IBK가 주요 LP입니다 <sup class="ref"><a href="#src-44">[44]</a></sup>. 반면 앵커 LP가 없는 하우스는 돈줄이 말랐다는 보도가 이어집니다 <sup class="ref"><a href="#src-29">[29]</a></sup></li>
+        <li><b>국민성장펀드 2027</b>: 전체 공급 40조원, 간접투자를 7조원에서 10조원으로 늘리고 14대 산업으로 넓힙니다. 2026년 간접투자는 11월 말까지 9.7조원이 결정됐습니다 <sup class="ref"><a href="#src-45">[45]</a></sup> <sup class="ref"><a href="#src-46">[46]</a></sup></li>
+        <li><b>협회장의 새 제안</b>: 30조원 '코스닥 글로벌 펀드'(가칭)와 VC의 상장사 투자 규제 완화(12월 14·16일 보도, 발언자는 김학균 회장으로 추정) <sup class="ref"><a href="#src-42">[42]</a></sup> <sup class="ref"><a href="#src-43">[43]</a></sup>. 2월 권 본부장이 발표한 '코스닥 활성화 펀드'의 다음 판으로 보입니다 <sup class="ref"><a href="#src-4">[4]</a></sup></li>
+        <li><b>회수</b>: 기술특례 상장사 306곳 중 55곳(18%)이 시총 기준 상장폐지 위기라는 보도 <sup class="ref"><a href="#src-49">[49]</a></sup></li>
+        <li><b>출자</b>: LP성장펀드 3차 세컨더리 750억원, 12월 넷째 주 최종 선정 예정 <sup class="ref"><a href="#src-47">[47]</a></sup>. 성장금융 2027 출자 1.3조원 <sup class="ref"><a href="#src-48">[48]</a></sup>. 지역모펀드 GP 7곳 선정(2027년 3월까지 결성) <sup class="ref"><a href="#src-51">[51]</a></sup></li>
+        <li><b>제도</b>: 벤처투자법 개정안이 2027년 3월 30일 시행됩니다. 대주주의 부당한 영향력 행사 금지, GP에 불공정한 계약조건 무효화가 핵심입니다 <sup class="ref"><a href="#src-50">[50]</a></sup></li>
+      </ul>
+      <p class="src">더벨 기사는 유료라 검색 요약이 적었습니다. 최근 1개월 더벨 VC 기사로 확인된 것은 뮤렉스 1,500억 건 정도입니다 <sup class="ref"><a href="#src-34">[34]</a></sup>.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>이준우 기자(딜사이트) 최근 기사</h2>
+      <div class="tbl-wrap"><table class="rt"><thead><tr><th style="width:16%">날짜</th><th>기사</th></tr></thead><tbody><tr><td>12.17</td><td>라이브러리, 몸값 200억 낮춰 58억 조달(다운라운드) <sup class="ref"><a href="#src-53">[53]</a></sup></td></tr><tr><td>12.14</td><td>[VC 캘린더] 12월 7~13일: 메카·코넥티브 대형 투자, 로봇·반도체 <sup class="ref"><a href="#src-52">[52]</a></sup></td></tr><tr><td>12.7</td><td>[VC 캘린더] 11월 30일~12월 6일: 콘텐츠 강세, 뮤즈엠 433억 <sup class="ref"><a href="#src-55">[55]</a></sup></td></tr><tr><td>11.25</td><td>[벤처캐피탈리스트] 성장금융 황인정, 웨이브벤처스로 독립 <sup class="ref"><a href="#src-54">[54]</a></sup></td></tr><tr><td>11.18</td><td>[벤처캐피탈리스트] 라구나인베 박영호 대표, 1호 펀드 청산 <sup class="ref"><a href="#src-56">[56]</a></sup></td></tr><tr><td>2.27</td><td>VC협회 정기총회·2026 사업계획(권대희 본부장 발표 인용) <sup class="ref"><a href="#src-4">[4]</a></sup></td></tr></tbody></table></div>
+      <p class="src">딜사이트 VC 담당으로 주간 'VC 캘린더'와 '[벤처캐피탈리스트]' 연재를 맡은 것으로 보입니다. 정기총회 기사 외에는 작성자 귀속이 검색 요약 기준이라 추정입니다. 지난 한 달 그의 기사에서 협회 관련 단독은 찾지 못했습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>출처</h2>
+      <p class="src" style="margin-top:0;">조사는 검색 결과 요약을 바탕으로 했습니다. (추정) 표시 출처는 기사 매칭이나 작성자 귀속이 불확실합니다. '16곳 12월 연장', 퓨리오사 '순환금융'은 공개 보도로 확인하지 못했습니다. 국민성장펀드 비중 45%는 3,700억÷8,200억으로 계산한 값입니다.</p>
+      <ol class="srclist">
+        <li id="src-1"><span class="n">[1]</span> 한국벤처캐피탈협회, 사무국 조직도(전략기획본부 본부장 권대희, 게시일 미표기). <a href="https://www.kvca.or.kr/contents/association/organization.html?sm=6_4" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-2"><span class="n">[2]</span> 한국벤처캐피탈협회, 인사발령 공지(투자협력팀장 권대희 부장), 2019. <a href="http://www.kvca.or.kr/Program/board/listbody.html?a_gb=board&a_cd=5&a_item=0&sm=3_1&page=3&po_no=5122" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-3"><span class="n">[3]</span> 이투데이, VC협회·경기도경제과학진흥원 업무협약(권대희 부장). <a href="https://www.etoday.co.kr/news/view/1767585" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-4"><span class="n">[4]</span> 딜사이트, VC협회 정기총회·2026 사업계획(권대희 본부장 발표), 2026-02-27. <a href="https://dealsite.co.kr/articles/157633" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-5"><span class="n">[5]</span> 딜사이트, 김종술 VC협회 전무 산업포장, 2023. <a href="https://dealsite.co.kr/articles/105625" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-6"><span class="n">[6]</span> 딜사이트, VC협회 임원 인사(정지영 상무·이기백 이사), 2026-08. <a href="https://dealsite.co.kr/articles/166643" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-7"><span class="n">[7]</span> 딜사이트, [In&Out] 김종술 전 고문 앤디스파트너스 고문행(12월 추정). <a href="https://dealsite.co.kr/articles/174355" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-8"><span class="n">[8]</span> 딜사이트, 이준희 상근부회장 임기 1년 연장 추진. <a href="https://dealsite.co.kr/articles/162610" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-9"><span class="n">[9]</span> 딜사이트, 상근부회장 4연임 시도·자동연장 조항 논란. <a href="https://dealsite.co.kr/articles/162688" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-10"><span class="n">[10]</span> 한국경제, AI 업계 순환금융(엔비디아·오픈AI 등), 2026-07-28. <a href="https://www.hankyung.com/article/2026072813601" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-11"><span class="n">[11]</span> 세계일보, AI 순환금융 우려, 2026-11-16. <a href="https://www.segye.com/newsView/20261116515279" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-12"><span class="n">[12]</span> 다음(뉴스), 국민성장펀드 퓨리오사AI 8,000억 직접투자 승인, 2026-05-28. <a href="https://v.daum.net/v/20260528193851190" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-13"><span class="n">[13]</span> 딜사이트, "1000억 못 모은 퓨리오사에…나랏돈 4000억 집행". <a href="https://dealsite.co.kr/articles/162800" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-14"><span class="n">[14]</span> 뉴스1, 금융위 "민간 매칭 후 기금 투자 원칙 없다" 해명. <a href="https://www.news1.kr/industry/sb-founded/6309312" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-15"><span class="n">[15]</span> 사이언스모니터, 퓨리오사AI 8,000억 사실상 추인 비판·금융위 해명. <a href="https://scimonitors.com/%ED%93%A8%EB%A6%AC%EC%98%A4%EC%82%ACai-8000%EC%96%B5%EC%9B%90-%EC%82%AC%EC%8B%A4%EC%83%81-%EC%B6%94%EC%9D%B8-%EB%90%90%EB%82%98-%EA%B8%88%EC%9C%B5%EC%9C%84-%ED%95%B4%EB%AA%85%EC%9D%B4-%EB%B6%80/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-16"><span class="n">[16]</span> 뉴스1, 퓨리오사AI 시리즈D 8,200억·기업가치 3.8조, 2026-10-29. <a href="https://www.news1.kr/industry/sb-founded/6335956" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-17"><span class="n">[17]</span> SBS Biz, 수출입은행 퓨리오사AI RCPS 200억(첫 벤처 직접투자). <a href="https://biz.sbs.co.kr/amp/article/20000319629" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-18"><span class="n">[18]</span> 사이언스모니터, 퓨리오사AI 'K 앵커 펀딩' 역설…정책자금이 키운 기업가치 3.8조. <a href="https://scimonitors.com/furiosaai-series-d-3-8-trillion-valuation-national-growth-fund-rngd/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-19"><span class="n">[19]</span> 딜사이트, 비큐AI 퓨리오사AI 평가이익으로 3분기 순이익 급증. <a href="https://dealsite.co.kr/articles/172436" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-20"><span class="n">[20]</span> 인베스트조선, 퓨리오사AI 몸값 3조 논쟁·PSR, 2026-05-29(매칭 추정). <a href="https://www.investchosun.com/site/data/html_dir/2026/05/29/2026052980132.html" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-21"><span class="n">[21]</span> 더벨, 퓨리오사AI 2025년 순손실 8,333억(RCPS 평가손실). <a href="https://m.thebell.co.kr/m/newsview.asp?newskey=202604141919315040104565" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-22"><span class="n">[22]</span> 유니콘팩토리, 퓨리오사AI 완전자본잠식·계속기업 불확실성, 2026-04-15. <a href="https://www.unicornfactory.co.kr/article/2026041516021873724" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-23"><span class="n">[23]</span> 블로터 <span class="own">자사</span>, DSC인베스트먼트 KT-DSC 조합 퓨리오사 회수 위해 청산 연장. <a href="https://www.bloter.net/news/articleView.html?idxno=635452" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-24"><span class="n">[24]</span> 딜사이트, 엑스페릭스 계열 퓨리오사AI 투자 참여(매칭 추정). <a href="https://dealsite.co.kr/articles/162787" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-25"><span class="n">[25]</span> 머니투데이, 퓨리오사AI 스웨덴 데이터센터 RNGD 공급, 2026-08-05. <a href="https://www.mt.co.kr/future/2026/08/05/2026080511123422849" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-26"><span class="n">[26]</span> 블로터 <span class="own">자사</span>, 모태펀드 2026 1차 정시 선정 결과. <a href="https://www.bloter.net/news/articleView.html?idxno=660962" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-27"><span class="n">[27]</span> 머니투데이, 모태펀드 1차 정시 60곳 선정, 2026-04-29. <a href="https://www.mt.co.kr/future/2026/04/29/2026042911155338225" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-28"><span class="n">[28]</span> 머니투데이, [단독] 국민성장펀드 쏠림에…모태펀드 70% 기한 내 결성 못해, 2026-10-02. <a href="https://www.mt.co.kr/future/2026/10/02/2026100114503573063" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-29"><span class="n">[29]</span> 네이트(이데일리 마켓인), 국민성장펀드 7조 흥행의 그늘…앵커 없는 하우스 돈줄 말라, 2026-12-07. <a href="https://m.news.nate.com/view/20261207n31708" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-30"><span class="n">[30]</span> 네이트(이데일리 마켓인), 신한캐피탈·에이온 GP 석 달 만에 반납, 2026-11-18. <a href="https://m.news.nate.com/view/20261118n31290" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-31"><span class="n">[31]</span> 딜사이트, NH벤처투자 미결성 블라인드펀드 대상 출자사업, 2026-11-24. <a href="https://dealsite.co.kr/articles/173380" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-32"><span class="n">[32]</span> 딜사이트, 모태 문화계정 GP 결성 시한 12월 31일. <a href="https://dealsite.co.kr/articles/170404" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-33"><span class="n">[33]</span> 딜사이트, 국민성장펀드 초장기기술투자펀드 결성 시한 12월 말. <a href="https://dealsite.co.kr/articles/170697" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-34"><span class="n">[34]</span> 더벨, 뮤렉스파트너스 1,500억 12월 클로징 계획, 2026-11-11. <a href="https://www.thebell.co.kr/front/newsview.asp?key=202611111024345800108919" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-35"><span class="n">[35]</span> 유니콘팩토리, [기자수첩] '맛집의 옆집'된 모태펀드, 2026-10-06. <a href="https://www.unicornfactory.co.kr/article/2026100608334275556" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-36"><span class="n">[36]</span> 와우테일, 2027 모태펀드 정부안 1.3조, 2026-09-01. <a href="https://wowtale.net/2026/09/01/263826/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-37"><span class="n">[37]</span> 와우테일, '1.1조 모태펀드 출자', 2026-12-03. <a href="https://wowtale.net/2026/12/03/269028/" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-38"><span class="n">[38]</span> 딜사이트, VC협회 송년의 밤·역대 최대 펀드 결성 자축, 2026-12-03. <a href="https://dealsite.co.kr/articles/174095" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-39"><span class="n">[39]</span> 전자신문, 벤처·VC업계 수장 나란히 연임 수순, 2026-12-11. <a href="https://www.etnews.com/20261211000255" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-40"><span class="n">[40]</span> 이데일리, 김학균 VC협회장 연임 의사·경쟁 가능성. <a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01587526645678192" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-41"><span class="n">[41]</span> 블로터 <span class="own">자사</span>, 김학균 VC협회장 연임 도전하나(후보군 거론, 날짜 미확인). <a href="https://www.bloter.net/news/articleView.html?idxno=679714" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-42"><span class="n">[42]</span> 파이낸셜뉴스, 30조 '코스닥 글로벌 펀드' 제안, 2026-12-14. <a href="https://www.fnnews.com/news/202612141851184926" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-43"><span class="n">[43]</span> 한국경제, VC 상장사 투자 규제 완화 요구, 2026-12-16. <a href="https://www.hankyung.com/article/2026121627861" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-44"><span class="n">[44]</span> 딜사이트, 에이티넘성장투자조합2026 1조 결성, 2026-12-10. <a href="https://dealsite.co.kr/articles/174417" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-45"><span class="n">[45]</span> 딜사이트, 국민성장펀드 2027 운용방향(간접 10조), 2026-12-10. <a href="https://dealsite.co.kr/articles/174442" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-46"><span class="n">[46]</span> 금융위원회, 국민성장펀드 2027 운용방향 보도자료. <a href="https://fsc.go.kr/po010103/87003" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-47"><span class="n">[47]</span> 딜사이트, 한국벤처투자 LP성장펀드 3차 세컨더리 750억. <a href="https://dealsite.co.kr/articles/171103" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-48"><span class="n">[48]</span> 뉴스탑코리아, 성장금융 2027 출자 1.3조. <a href="https://www.newstopkorea.com/en-us/articles/49499" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-49"><span class="n">[49]</span> 머니투데이, [단독] 기술특례 상장사 55곳 시총 상폐 위기, 2026-12-10. <a href="https://www.mt.co.kr/article/2026121008125622601" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-50"><span class="n">[50]</span> 법률신문, 벤처투자법 개정(대주주 부당 영향력 금지·불공정 계약 무효), 2027-03-30 시행. <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=228348" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-51"><span class="n">[51]</span> 딜사이트, 지역모펀드 GP 7곳 선정(2027년 3월까지 결성), 2026-12-04. <a href="https://dealsite.co.kr/articles/174163" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-52"><span class="n">[52]</span> 딜사이트, [VC 캘린더] 12월 7~13일(이준우 기자 연재 추정). <a href="https://dealsite.co.kr/articles/174586" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-53"><span class="n">[53]</span> 딜사이트, 라이브러리 몸값 200억 낮춰 자금유치, 2026-12-17(이준우 기자 추정). <a href="https://dealsite.co.kr/articles/174781" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-54"><span class="n">[54]</span> 딜사이트, [벤처캐피탈리스트] 성장금융 황인정 웨이브벤처스 독립, 2026-11-25(이준우 기자 추정). <a href="https://dealsite.co.kr/articles/173366" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-55"><span class="n">[55]</span> 딜사이트, [VC 캘린더] 11월 30일~12월 6일(이준우 기자 추정). <a href="https://dealsite.co.kr/articles/174193" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-56"><span class="n">[56]</span> 딜사이트, [벤처캐피탈리스트] 라구나인베 박영호 대표, 2026-11-18(이준우 기자 추정). <a href="https://dealsite.co.kr/articles/172612" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-57"><span class="n">[57]</span> 딜사이트, 데브시스터즈 모태 1차 정시 펀드 350억 결성. <a href="https://dealsite.co.kr/articles/171456" target="_blank" rel="noopener">링크</a></li>
+      </ol>
+    </div>
+
+  </section>
+
+  <section class="panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions">
+    <p class="note"><span class="tag req">핵심</span>은 꼭 물을 것, [번호]는 근거 기사(보고서 탭 하단과 같은 번호)입니다. ↳ 줄은 답변에 이어 던질 질문입니다. 권장 순서: 협회 인사(가벼운 확인) → 모태 미결성 → 퓨리오사 → 업계 이슈. 전략기획본부장이라 협회 정책·선거 일정을 가장 잘 아는 자리입니다. 퓨리오사는 단정하지 말고 "업계에서 무엇을 순환금융이라 부르느냐"로 여세요.</p>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c2)"></span><h2>① 협회 인사와 선거</h2></div>
+    <div class="q cat2 must"><p class="qtext">김종술 전 전무가 떠난 뒤 <b>전무 자리는 충원했습니까, 아니면 직제를 없앴습니까?</b> 8월 정지영 상무·이기백 이사 인사로 업무를 어떻게 나눴습니까?</p><p class="follow">↳ 김 전 전무가 앤디스파트너스 고문으로 갔다는데, 협회 고문직은 언제 끝났습니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">확인형</span><span class="pri high">상</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/105625" target="_blank" rel="noopener">[5]</a> <a href="https://dealsite.co.kr/articles/166643" target="_blank" rel="noopener">[6]</a> <a href="https://dealsite.co.kr/articles/174355" target="_blank" rel="noopener">[7]</a></span></div></div>
+    <div class="q cat2"><p class="qtext">이준희 상근부회장 임기 연장은 <b>최종 결정됐습니까?</b> "후임자가 없으면 자동 연장" 조항과 공모제 요구는 어떻게 정리됐습니까?</p><div class="qmeta"><span class="tag">확인형 압박</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/162610" target="_blank" rel="noopener">[8]</a> <a href="https://dealsite.co.kr/articles/162688" target="_blank" rel="noopener">[9]</a></span></div></div>
+    <div class="q cat2 must"><p class="qtext">17대 회장 <b>후보 공모 일정과 회장추천위원회 구성</b>은 어떻게 됩니까? 김학균 회장 외에 출마 의사를 밝힌 분이 있습니까?</p><p class="follow">↳ 단독 추대로 갑니까, 2025년처럼 경선입니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">확인형</span><span class="pri high">상</span><span class="basis">근거: <a href="https://www.etnews.com/20261211000255" target="_blank" rel="noopener">[39]</a> <a href="https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01587526645678192" target="_blank" rel="noopener">[40]</a> <a href="https://www.bloter.net/news/articleView.html?idxno=679714" target="_blank" rel="noopener">[41]</a></span></div></div>
+    <div class="q cat2"><p class="qtext">전략기획본부는 정확히 어떤 일을 맡습니까? <b>정책 건의, 통계, 공시(DIVA), 회원 관리 가운데 본부장님이 직접 챙기는 것</b>은 무엇입니까?</p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.kvca.or.kr/contents/association/organization.html?sm=6_4" target="_blank" rel="noopener">[1]</a> <a href="https://dealsite.co.kr/articles/157633" target="_blank" rel="noopener">[4]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c1)"></span><h2>② 모태펀드 미결성 펀드</h2></div>
+    <div class="q cat1 must"><p class="qtext">한국벤처투자가 <b>미결성 펀드 16곳에 12월까지 추가 결성을 허용했다는데 맞습니까?</b> 규정상 연장은 최장 3개월인데, 어떤 근거로 예외를 뒀습니까?</p><p class="follow">↳ 지금까지 몇 곳이 결성을 마쳤고, 몇 곳이 선정 취소 위기입니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">확인형</span><span class="pri high">상</span><span class="basis">근거: <a href="https://www.mt.co.kr/future/2026/10/02/2026100114503573063" target="_blank" rel="noopener">[28]</a></span></div></div>
+    <div class="q cat1"><p class="qtext">연말까지 못 채우면 <b>출자 제한이 1년입니까, 3년입니까?</b> 기사마다 다르게 나옵니다</p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/173380" target="_blank" rel="noopener">[31]</a></span></div></div>
+    <div class="q cat1"><p class="qtext">협회는 송년회에서 "역대 최대 결성"을 자축했는데, 1차 정시 GP의 70%는 시한을 못 지켰습니다. <b>두 숫자를 어떻게 함께 설명하십니까?</b></p><div class="qmeta"><span class="tag">모순 병치</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/174095" target="_blank" rel="noopener">[38]</a> <a href="https://www.mt.co.kr/future/2026/10/02/2026100114503573063" target="_blank" rel="noopener">[28]</a></span></div></div>
+    <div class="q cat1"><p class="qtext">반복 연장은 기한을 지킨 GP와의 형평성 문제라는 지적이 있습니다. <b>협회 회원사 안에서도 불만이 나오지 않습니까?</b></p><div class="qmeta"><span class="tag">반론 정면</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.unicornfactory.co.kr/article/2026100608334275556" target="_blank" rel="noopener">[35]</a> <a href="https://www.mt.co.kr/future/2026/10/02/2026100114503573063" target="_blank" rel="noopener">[28]</a></span></div></div>
+    <div class="q cat1"><p class="qtext">신한캐피탈·에이온처럼 GP를 반납한 곳이 나왔습니다. <b>올해 반납·취소된 GP는 몇 곳</b>으로 파악하십니까? NH벤처투자의 미결성 펀드 지원 출자 같은 구제책은 효과가 있습니까?</p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://m.news.nate.com/view/20261118n31290" target="_blank" rel="noopener">[30]</a> <a href="https://dealsite.co.kr/articles/173380" target="_blank" rel="noopener">[31]</a></span></div></div>
+    <div class="q cat1"><p class="qtext">2027 모태 예산이 정부안 1.3조원인데 1.1조원이라는 보도도 있습니다. <b>확정치는 얼마이고, 협회는 결성 시한·민간 매칭 기준 완화를 건의할 계획입니까?</b></p><div class="qmeta"><span class="tag">시나리오</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://wowtale.net/2026/09/01/263826/" target="_blank" rel="noopener">[36]</a> <a href="https://wowtale.net/2026/12/03/269028/" target="_blank" rel="noopener">[37]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c4)"></span><h2>③ 퓨리오사AI</h2></div>
+    <div class="q cat4 must"><p class="qtext">퓨리오사AI를 두고 업계에서 <b>"순환금융"이라는 말이 나온다고 들었습니다. 구체적으로 어떤 구조를 가리키는 겁니까?</b> 정책자금이 먼저 들어가 기업가치를 만들고, 그 가치가 기존 VC 평가이익으로 돌아오는 고리를 말하는 겁니까?</p><p class="follow">↳ 총판 계열사가 투자에 참여했다는 이야기도 있는데, 그것까지 포함한 말입니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">개방·심층</span><span class="pri high">상</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/162800" target="_blank" rel="noopener">[13]</a> <a href="https://scimonitors.com/furiosaai-series-d-3-8-trillion-valuation-national-growth-fund-rngd/" target="_blank" rel="noopener">[18]</a> <a href="https://dealsite.co.kr/articles/172436" target="_blank" rel="noopener">[19]</a></span></div></div>
+    <div class="q cat4"><p class="qtext">국민성장펀드가 시리즈D의 약 45%를 넣은 최대 투자자입니다. 협회 회원사(기존 투자 VC)는 평가이익을 봤습니다. <b>협회는 이 구조를 공정하다고 봅니까?</b></p><div class="qmeta"><span class="tag">이해상충</span><span class="pri high">상</span><span class="basis">근거: <a href="https://www.news1.kr/industry/sb-founded/6335956" target="_blank" rel="noopener">[16]</a> <a href="https://dealsite.co.kr/articles/172436" target="_blank" rel="noopener">[19]</a></span></div></div>
+    <div class="q cat4"><p class="qtext">금융위는 "민간 매칭 후 기금 투자라는 원칙은 없다"고 했습니다. <b>정책자금 직접투자가 민간 VC의 밸류 판단을 흔든다는 우려</b>에 협회 입장은 무엇입니까?</p><div class="qmeta"><span class="tag">반론 정면</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.news1.kr/industry/sb-founded/6309312" target="_blank" rel="noopener">[14]</a> <a href="https://dealsite.co.kr/articles/162800" target="_blank" rel="noopener">[13]</a></span></div></div>
+    <div class="q cat4"><p class="qtext">완전자본잠식에 PSR 500배 이상이라는 지적도 있습니다. 상장 때 가격이 깎이면 <b>회수를 기다려 온 VC 펀드(청산 연장 중인 조합 포함)는 어떻게 됩니까?</b></p><div class="qmeta"><span class="tag">질 검증</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.investchosun.com/site/data/html_dir/2026/05/29/2026052980132.html" target="_blank" rel="noopener">[20]</a> <a href="https://www.unicornfactory.co.kr/article/2026041516021873724" target="_blank" rel="noopener">[22]</a> <a href="https://www.bloter.net/news/articleView.html?idxno=635452" target="_blank" rel="noopener">[23]</a></span></div></div>
+    <div class="q cat4"><p class="qtext">퓨리오사·리벨리온 같은 AI 반도체에 정책자금이 몰리면서, <b>다른 딥테크 스타트업은 민간 VC 돈을 구하기 더 어려워졌다</b>는 말이 있습니다. 회원사 체감은 어떻습니까?</p><div class="qmeta"><span class="tag">비교·벤치마크</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://v.daum.net/v/20260528193851190" target="_blank" rel="noopener">[12]</a> <a href="https://m.news.nate.com/view/20261207n31708" target="_blank" rel="noopener">[29]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c3)"></span><h2>④ 그 밖의 VC 이슈</h2></div>
+    <div class="q cat3 must"><p class="qtext">2월 본부장님이 발표한 <b>코스닥 활성화 펀드가 12월에는 30조 '코스닥 글로벌 펀드'로 커졌습니다.</b> 정부와 실제로 협의되고 있는 게 있습니까?</p><p class="follow">↳ 국민성장펀드 2027 운용방향(간접 10조)에 반영될 가능성은요?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">확인형 압박</span><span class="pri high">상</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/157633" target="_blank" rel="noopener">[4]</a> <a href="https://www.fnnews.com/news/202612141851184926" target="_blank" rel="noopener">[42]</a> <a href="https://www.hankyung.com/article/2026121627861" target="_blank" rel="noopener">[43]</a></span></div></div>
+    <div class="q cat3"><p class="qtext">에이티넘은 1조원을 모았고, 앵커 없는 하우스는 돈줄이 말랐습니다. <b>펀드레이징 양극화를 협회는 어떻게 보고 있습니까?</b></p><div class="qmeta"><span class="tag">비교·벤치마크</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/174417" target="_blank" rel="noopener">[44]</a> <a href="https://m.news.nate.com/view/20261207n31708" target="_blank" rel="noopener">[29]</a></span></div></div>
+    <div class="q cat3"><p class="qtext">국민성장펀드 간접투자가 내년 10조원으로 늘어납니다. <b>모태 GP 쏠림이나 중복 지원 제한</b>에 대해 협회가 건의할 것이 있습니까?</p><div class="qmeta"><span class="tag">트레이드오프</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/174442" target="_blank" rel="noopener">[45]</a> <a href="https://fsc.go.kr/po010103/87003" target="_blank" rel="noopener">[46]</a> <a href="https://www.mt.co.kr/future/2026/10/02/2026100114503573063" target="_blank" rel="noopener">[28]</a></span></div></div>
+    <div class="q cat3"><p class="qtext">기술특례 상장사 55곳이 시총 상폐 위기라는 보도가 있습니다. <b>VC 포트폴리오가 얼마나 걸려 있는지 협회가 집계하고 있습니까?</b></p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.mt.co.kr/article/2026121008125622601" target="_blank" rel="noopener">[49]</a></span></div></div>
+    <div class="q cat3"><p class="qtext">개정 벤처투자법이 내년 3월 시행됩니다(대주주 부당 영향력 금지, 불공정 계약 무효). 2월에 말한 <b>선택형 투자계약서는 이 법에 맞춰 나옵니까?</b></p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=228348" target="_blank" rel="noopener">[50]</a> <a href="https://dealsite.co.kr/articles/157633" target="_blank" rel="noopener">[4]</a></span></div></div>
+    <div class="q cat3"><p class="qtext">최근 몸값을 200억원 낮춰 투자를 받은 사례가 보도됐습니다. <b>다운라운드가 늘고 있다고 보십니까?</b> 협회가 따로 보는 통계가 있습니까?</p><div class="qmeta"><span class="tag">딜사이트 후속</span><span class="tag">개방·심층</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/174781" target="_blank" rel="noopener">[53]</a></span></div></div>
+    <div class="q cat3"><p class="qtext">성장금융 출신 황인정 대표처럼 <b>기관·대형 하우스 심사역이 독립해 새 하우스를 차리는 흐름</b>이 많아졌습니까? 신규 등록 VC 추이는 어떻습니까?</p><div class="qmeta"><span class="tag">딜사이트 후속</span><span class="tag">개방·심층</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://dealsite.co.kr/articles/173366" target="_blank" rel="noopener">[54]</a></span></div></div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2><span class="dot"></span>출처</h2>
+      <p class="src" style="margin-top:0;">질문 근거 링크는 각 질문 아래에 있습니다. 전체 출처 [1]~[57]은 보고서 탭 하단에 있습니다.</p>
+    </div>
+  </section>
+
+  <p class="foot">취재원 인터뷰 준비 도구 · 공개 자료 기반 · 2026-12-17</p>
+</div>
+
+<script>
+  function showTab(which) {
+    var isReport = which === 'report';
+    document.getElementById('panel-report').classList.toggle('active', isReport);
+    document.getElementById('panel-questions').classList.toggle('active', !isReport);
+    document.getElementById('tab-report').setAttribute('aria-selected', isReport);
+    document.getElementById('tab-questions').setAttribute('aria-selected', !isReport);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
