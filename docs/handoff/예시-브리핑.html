@@ -1,0 +1,199 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>가상벤처스 홍길동 브리핑</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1a1d21; --muted: #5b6470;
+    --line: #e5e8ec; --accent: #1f4e8c; --accent-soft: #e5edf8;
+    --chip: #eef1f5; --chip-text: #47505c;
+    --c1: #d64545; --c2: #2f8f5b; --c3: #b9791f; --c4: #6b46c1; --c5: #1f7a8c; --c6: #8a8f98;
+    --pri: #d64545;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171b; --card: #1c2026; --text: #e9edf2; --muted: #9aa4b1;
+      --line: #2b313a; --accent: #a6c3ee; --accent-soft: #121b2b;
+      --chip: #262c35; --chip-text: #aab4c1;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171b; --card: #1c2026; --text: #e9edf2; --muted: #9aa4b1;
+    --line: #2b313a; --accent: #a6c3ee; --accent-soft: #121b2b;
+    --chip: #262c35; --chip-text: #aab4c1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
+  header.hero { padding: 20px 2px 16px; background: linear-gradient(180deg, var(--accent-soft), transparent); }
+  .kicker { font-size: 12px; letter-spacing: .04em; color: var(--accent); font-weight: 700; }
+  h1.title { font-size: 22px; margin: 6px 0 4px; line-height: 1.3; word-break: keep-all; }
+  .subtitle { font-size: 14px; color: var(--muted); margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .meta-chip { font-size: 12px; background: var(--chip); color: var(--chip-text); padding: 4px 10px; border-radius: 999px; }
+  .tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; padding: 10px 0;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .tab-btn { flex: 1; appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font-weight: 700; font-size: 15px; padding: 11px 8px; border-radius: 12px; cursor: pointer; transition: .15s; }
+  .tab-btn[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  :root[data-theme="dark"] .tab-btn[aria-selected="true"] { color: #0b1426; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tab-btn[aria-selected="true"] { color: #0b1426; } }
+  section.panel { display: none; padding: 16px 0 0; }
+  section.panel.active { display: block; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 15px 16px; margin-bottom: 14px; }
+  .card.hl { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card h2 { font-size: 16px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .dot { width: 9px; height: 9px; border-radius: 3px; background: var(--accent); flex: none; }
+  .card h3 { font-size: 13.5px; margin: 13px 0 5px; color: var(--accent); font-weight: 700; }
+  .card p { margin: 6px 0; font-size: 14.5px; }
+  ul.tight, ol.tight { margin: 6px 0; padding-left: 18px; }
+  ul.tight li, ol.tight li { margin: 5px 0; font-size: 14.5px; }
+  .src { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  sup.ref a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 12px; display: inline-block; padding: 1px 5px; }
+  .flag { color: var(--c3); font-weight: 700; font-size: 12px; }
+  .own { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--chip); color: var(--chip-text); margin-left: 4px; }
+  .def { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
+  .warn { background: #fbe9e7; border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 13.5px; color: #7a2318; }
+  :root[data-theme="dark"] .warn { background: #2c1512; color: #f0b9ae; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .warn { background: #2c1512; color: #f0b9ae; } }
+  .vd { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; color: #fff; white-space: nowrap; }
+  .vd.no { background: #c0392b; } .vd.part { background: #b9791f; } .vd.ok { background: #2f8f5b; }
+  .timeline { position: relative; margin: 4px 0 0; padding-left: 16px; }
+  .timeline::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; padding: 0 0 12px 4px; }
+  .tl-item::before { content: ""; position: absolute; left: -15px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .tl-date { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .tl-body { font-size: 14px; }
+  .qcat-head { display: flex; align-items: center; gap: 8px; margin: 20px 2px 8px; }
+  .qcat-head .bar { width: 4px; height: 18px; border-radius: 2px; flex: none; }
+  .qcat-head h2 { font-size: 15px; margin: 0; }
+  .q { background: var(--card); border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px; padding: 12px 13px; margin-bottom: 10px; }
+  .q.must { box-shadow: 0 0 0 2px var(--accent) inset; }
+  .q .qtext { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+  .q .follow { font-size: 13px; color: var(--muted); margin: -2px 0 8px; }
+  .q .qmeta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .tag.req { background: var(--accent); color: var(--card); }
+  .pri { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .pri.high { background: var(--pri); } .pri.mid { background: #b9791f; }
+  .basis { font-size: 12px; color: var(--muted); }
+  .basis a { color: var(--accent); text-decoration: none; display: inline-block; padding: 2px 7px; margin: -2px 0; }
+  .cat1 { border-left-color: var(--c1); } .cat2 { border-left-color: var(--c2); } .cat3 { border-left-color: var(--c3); }
+  .cat4 { border-left-color: var(--c4); } .cat5 { border-left-color: var(--c5); } .cat6 { border-left-color: var(--c6); }
+  .note { font-size: 12.5px; color: var(--muted); background: var(--chip); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; }
+  .srclist { list-style: none; padding: 0; margin: 6px 0 0; }
+  .srclist li { font-size: 12.5px; margin: 8px 0; padding-left: 32px; position: relative; }
+  .srclist li .n { position: absolute; left: 0; top: 0; font-weight: 700; color: var(--accent); }
+  .srclist li a { color: var(--accent); text-decoration: none; word-break: break-all; display: inline-block; padding: 3px 0; }
+  .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; }
+  table.rt { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0 2px; min-width: 520px; }
+  table.rt th, table.rt td { border: 1px solid var(--line); padding: 6px 7px; text-align: left; vertical-align: top; }
+  table.rt th { background: var(--chip); color: var(--chip-text); font-weight: 700; }
+  .tbl-wrap { overflow-x: auto; }
+</style>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">취재 브리핑 · 2026-12-07</div>
+    <h1 class="title">가상벤처스 홍길동 대표 (가상 예시)</h1>
+    <p class="subtitle">이 페이지는 구성요소를 보여 주는 가상 예시입니다. 회사·인물·수치·출처는 모두 지어낸 것입니다</p>
+    <div class="meta-row">
+      <span class="meta-chip">취재원: 홍길동 대표(가상)</span>
+      <span class="meta-chip">질문 5개</span>
+      <span class="meta-chip">출처 6개</span>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn" id="tab-report" role="tab" aria-selected="true" aria-controls="panel-report" onclick="showTab('report')">📋 보고서</button>
+    <button class="tab-btn" id="tab-questions" role="tab" aria-selected="false" aria-controls="panel-questions" onclick="showTab('questions')">❓ 질문지</button>
+  </nav>
+  <section class="panel active" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 한눈에</h2>
+      <ul class="tight">
+        <li><b>누구인가</b>: 가상벤처스 창업자이자 대표펀드매니저입니다. 2019년 회사를 세웠습니다 <sup class="ref"><a href="#src-5">[5]</a></sup></li>
+        <li><b>지금 무슨 일</b>: 1,000억 펀드를 결성하는 중이고, 12월 말이 시한입니다 <sup class="ref"><a href="#src-1">[1]</a></sup></li>
+        <li><b>왜 중요한가</b>: 올해 출자사업에서 한 곳은 붙고 한 곳은 떨어졌습니다 <sup class="ref"><a href="#src-3">[3]</a></sup>. 포트폴리오 A사는 상장 첫날 공모가를 밑돌았습니다 <sup class="ref"><a href="#src-4">[4]</a></sup></li>
+      </ul>
+      <p class="warn"><b>혼동 주의</b>: '가상인베스트먼트'는 이름만 비슷한 다른 회사입니다. 홍 대표의 직함은 기사에 따라 '대표'와 '사장'으로 엇갈려 첫 질문으로 확인합니다 <sup class="ref"><a href="#src-2">[2]</a></sup> <sup class="ref"><a href="#src-5">[5]</a></sup>.</p>
+    </div>
+
+    <div class="card hl">
+      <h2><span class="dot"></span>⭐ 후속 취재 거리</h2>
+      <div class="tbl-wrap"><table class="rt">
+        <tr><th style="width:20%">사안</th><th style="width:14%">시점</th><th>확인할 것</th><th style="width:24%">기사 각도(예시)</th></tr>
+        <tr><td><b>펀드 결성</b></td><td>12월 말</td><td>최종 결성액과 민간 출자자 구성 <sup class="ref"><a href="#src-1">[1]</a></sup></td><td>"가상벤처스, 1,000억 펀드 닻 올렸다"</td></tr>
+        <tr><td><b>A사 회수</b></td><td>2027년 1분기</td><td>보호예수 해제 뒤 매도 계획 <sup class="ref"><a href="#src-4">[4]</a></sup></td><td>"상장 첫날 급락, VC 회수 전략은"</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>인물: 홍길동 대표</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">2019</div><div class="tl-body">가상벤처스 설립 <sup class="ref"><a href="#src-5">[5]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">2026.9</div><div class="tl-body">"회수 시장이 열려야 투자도 산다"고 말했습니다 <sup class="ref"><a href="#src-2">[2]</a></sup></div></div>
+        <div class="tl-item"><div class="tl-date">2026.11</div><div class="tl-body">1,000억 펀드 결성 추진 보도 <sup class="ref"><a href="#src-1">[1]</a></sup></div></div>
+      </div>
+      <p class="def"><b>용어</b>: 대표펀드매니저는 펀드 운용을 책임지는 사람으로, 바뀌면 출자자 동의가 필요합니다.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>펀드·출자사업</h2>
+      <div class="tbl-wrap"><table class="rt">
+        <tr><th>출자사업</th><th>분야</th><th>결과</th><th>비고</th></tr>
+        <tr><td>가상투자공사 2차</td><td>딥테크</td><td><span class="vd ok">선정</span></td><td>출자 300억 <sup class="ref"><a href="#src-3">[3]</a></sup></td></tr>
+        <tr><td>가상연금 블라인드</td><td>중형</td><td><span class="vd no">탈락</span></td><td>사유 미공개 <sup class="ref"><a href="#src-3">[3]</a></sup></td></tr>
+        <tr><td>1,000억 펀드</td><td>딥테크</td><td><span class="vd part">결성 중</span></td><td>시한 12월 말 <sup class="ref"><a href="#src-1">[1]</a></sup></td></tr>
+      </table></div>
+      <p class="note"><b>미확인</b>: 민간 출자자 명단은 공개 자료로 확인하지 못했습니다. 업계 전반의 결성 지연은 보도가 있습니다(추정) <sup class="ref"><a href="#src-6">[6]</a></sup>.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>출처</h2>
+      <p class="src" style="margin-top:0;">조사는 검색 결과 요약을 바탕으로 했습니다. (추정) 표시 출처는 기사 매칭이 불확실하니 원문을 확인하세요.</p>
+      <ol class="srclist">
+        <li id="src-1"><span class="n">[1]</span> 가상경제, 가상벤처스 1,000억 펀드 결성 추진, 2026-11. <a href="https://example.com/news/1" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-2"><span class="n">[2]</span> 가상일보 <span class="own">자사</span>, 가상벤처스 홍길동 대표 인터뷰, 2026-09. <a href="https://example.com/news/2" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-3"><span class="n">[3]</span> 가상투자공사, 2026년 2차 출자사업 선정 결과(공고). <a href="https://example.com/notice/3" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-4"><span class="n">[4]</span> 가상경제, 포트폴리오 A사 상장 첫날 급락, 2026-10. <a href="https://example.com/news/4" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-5"><span class="n">[5]</span> 가상벤처스 홈페이지, 팀 소개. <a href="https://example.com/team" target="_blank" rel="noopener">링크</a></li>
+        <li id="src-6"><span class="n">[6]</span> 가상신문, 벤처펀드 결성 지연 실태(기사 매칭 추정). <a href="https://example.com/news/6" target="_blank" rel="noopener">링크</a></li>
+      </ol>
+    </div>
+
+  </section>
+  <section class="panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions">
+    <p class="note"><span class="tag req">핵심</span>은 꼭 물을 것, [번호]는 근거 기사(보고서 탭 하단과 같은 번호)입니다. ↳ 줄은 답변에 이어 던질 질문입니다. 권장 순서: 본인 이야기 → 펀드 → 회수 → 업계.</p>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c2)"></span><h2>① 본인</h2></div>
+    <div class="q cat2"><p class="qtext">기사마다 대표, 사장으로 다르게 나옵니다. <b>정확한 직함과 담당 펀드</b>는 무엇입니까?</p><div class="qmeta"><span class="tag">확인형</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://example.com/news/2" target="_blank" rel="noopener">[2]</a> <a href="https://example.com/team" target="_blank" rel="noopener">[5]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c1)"></span><h2>② 펀드 결성</h2></div>
+    <div class="q cat1 must"><p class="qtext">1,000억 펀드는 <b>12월 말까지 결성을 마칩니까?</b> 지금까지 확약받은 금액은 얼마입니까?</p><p class="follow">↳ 시한을 넘기면 출자기관과 연장 협의를 합니까?</p><div class="qmeta"><span class="tag req">핵심</span><span class="tag">확인형 압박</span><span class="pri high">상</span><span class="basis">근거: <a href="https://example.com/news/1" target="_blank" rel="noopener">[1]</a></span></div></div>
+    <div class="q cat1"><p class="qtext">한 곳은 선정되고 한 곳은 탈락했습니다. <b>두 심사에서 평가가 갈린 지점</b>은 무엇이라고 보십니까?</p><div class="qmeta"><span class="tag">모순 병치</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://example.com/notice/3" target="_blank" rel="noopener">[3]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c4)"></span><h2>③ 회수</h2></div>
+    <div class="q cat4 must"><p class="qtext">A사가 상장 첫날 공모가를 밑돌았습니다. <b>보호예수가 풀리면 어떻게 하실 계획입니까?</b></p><div class="qmeta"><span class="tag">12월 신규</span><span class="tag req">핵심</span><span class="tag">시나리오</span><span class="pri high">상</span><span class="basis">근거: <a href="https://example.com/news/4" target="_blank" rel="noopener">[4]</a></span></div></div>
+
+    <div class="qcat-head"><span class="bar" style="background:var(--c3)"></span><h2>④ 업계</h2></div>
+    <div class="q cat3"><p class="qtext">결성 지연이 업계 전반의 문제라는 보도가 있습니다. <b>정책자금이 풀어야 할 매듭</b>은 무엇입니까?</p><div class="qmeta"><span class="tag">개방·심층</span><span class="pri mid">중</span><span class="basis">근거: <a href="https://example.com/news/6" target="_blank" rel="noopener">[6]</a></span></div></div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2><span class="dot"></span>출처</h2>
+      <p class="src" style="margin-top:0;">질문 근거 링크는 각 질문 아래에 있습니다. 전체 출처 [1]~[6]은 보고서 탭 하단에 있습니다.</p>
+    </div>
+  </section>
+  <p class="foot">취재원 인터뷰 준비 도구 · 공개 자료 기반 · 2026-12-07</p>
+</div>
+<script>
+  function showTab(which) {
+    var isReport = which === 'report';
+    document.getElementById('panel-report').classList.toggle('active', isReport);
+    document.getElementById('panel-questions').classList.toggle('active', !isReport);
+    document.getElementById('tab-report').setAttribute('aria-selected', isReport);
+    document.getElementById('tab-questions').setAttribute('aria-selected', !isReport);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
