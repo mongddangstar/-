@@ -70,5 +70,5 @@
 | 2026-11-25 | IMM PE 취재 브리핑 |  | `IMM PE-2026-11-25.html` | https://claude.ai/artifact/NuYepNS3w9wUPea6Rk3afK | 질문 15(핵심 6)·출처 82 |  |
 | 2026-11-30 | 조정훈 의원 정무위 활동 |  | `조정훈-정무위-2026-11-30.html` | https://claude.ai/artifact/KgDE9o4BDBo3mV9bzdqTee | 질문 10(핵심 3)·출처 34 |  |
 | 2026-12-01 | 아주IB 박세근 상무 브리핑 |  | `아주IB투자-박세근-2026-12-01.html` | https://claude.ai/artifact/9MLcF6H1wNCzTL1LL9hKGf | 질문 14(핵심 5)·출처 52 |  |
-| 2026-12-07 | 슈로더 김성민 브리핑 |  | `슈로더자산운용-김성민-2026-12-07.html` | https://claude.ai/artifact/Q2x8f6sJEx2JLggqJpPHfj | 질문 21(핵심 5)·출처 40 |  |
+| 2026-12-07 | 슈로더 김성민 브리핑 | 투자사 | `슈로더자산운용-김성민-2026-12-07.html` | https://claude.ai/artifact/Q2x8f6sJEx2JLggqJpPHfj | 질문 38(핵심 9)·출처 98 | 12-18 갱신: GPF(산은 4호)·대체투자·하우스 |
 | 2026-12-17 | VC협회 권대희 브리핑 | 협회 | `VC협회-권대희-2026-12-17.html` | https://claude.ai/artifact/DZf31ARSCFe49fgCEKLcKP | 질문 40(핵심 8)·출처 106 | 12-17 오후 추가(미국 VC 모펀드, 업계 기사 스윕: 정책·돈의 흐름·유별난 딜). 16곳 연장·순환금융 미확인, 임종술→김종술(추정) |
